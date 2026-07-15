@@ -1,0 +1,14 @@
+flowchart TD
+%% generated in 0.00s
+    demo___shim["demo._shim<br/>14 funcs"]
+    demo__demo["demo.demo<br/>6 funcs"]
+    urirun_connector_human___env["urirun_connector_human._env<br/>6 funcs"]
+    urirun_connector_human___envelope["urirun_connector_human._envelope<br/>3 funcs"]
+    urirun_connector_human__episode["urirun_connector_human.episode<br/>12 funcs"]
+    urirun_connector_human__handlers["urirun_connector_human.handlers<br/>9 funcs"]
+    urirun_connector_human__surface["urirun_connector_human.surface<br/>8 funcs"]
+    urirun_connector_human__handlers ==>|32| urirun_connector_human___envelope
+    urirun_connector_human__surface ==>|8| urirun_connector_human___env
+    demo___shim -->|2| urirun_connector_human__episode
+    demo__demo -->|1| urirun_connector_human___env
+    urirun_connector_human__handlers -->|1| urirun_connector_human__episode

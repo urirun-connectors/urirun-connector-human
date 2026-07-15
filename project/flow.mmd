@@ -1,0 +1,26 @@
+flowchart TD
+%% generated in 0.00s
+
+    %% Entry points (blue)
+    classDef entry fill:#4dabf7,stroke:#1971c2,color:#fff
+
+    subgraph Core
+        demo___shim___inventory["_inventory"]
+        demo___shim__dispatch["dispatch"]
+        demo___shim__EventBus__drain["drain"]
+        demo___shim__EventBus__step["step"]
+        demo___shim__EventBus__note["note"]
+        demo___shim__start_auto_worker["start_auto_worker"]
+        demo___shim___ensure_satisfied["_ensure_satisfied"]
+        demo___shim___advance("_advance CC=10")
+        demo___shim__rollback["rollback"]
+        demo___shim__run_flow["run_flow"]
+        demo__demo__main["main"]
+        urirun_connector_human__urirun_bridge__request_task["request_task"]
+        urirun_connector_human__urirun_bridge__poll_task["poll_task"]
+        urirun_connector_human__urirun_bridge__resolve_task["resolve_task"]
+        urirun_connector_human__urirun_bridge__cancel_task["cancel_task"]
+        ...["+39 more"]
+    end
+
+    class demo___shim__EventBus__drain,demo___shim__EventBus__step,demo___shim__EventBus__note,demo___shim__start_auto_worker,demo___shim__run_flow,demo__demo__main,urirun_connector_human__urirun_bridge__request_task,urirun_connector_human__urirun_bridge__poll_task,urirun_connector_human__urirun_bridge__resolve_task,urirun_connector_human__urirun_bridge__cancel_task entry

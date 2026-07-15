@@ -1,0 +1,30 @@
+# redup/duplication | 1 groups | 11f 2083L | 2026-07-14
+
+SUMMARY:
+  files_scanned: 11
+  total_lines:   2083
+  dup_groups:    1
+  dup_fragments: 2
+  saved_lines:   4
+  scan_ms:       390
+
+HOTSPOTS[2] (files with most duplication):
+  urirun_connector_human/episode.py  dup=4L  groups=1  frags=1  (0.2%)
+  urirun_connector_human/store.py  dup=4L  groups=1  frags=1  (0.2%)
+
+DUPLICATES[1] (ranked by impact):
+  [F0001]   FUZZ  __init__  L=4 N=2 saved=4 sim=0.91
+      urirun_connector_human/episode.py:60-63  (__init__)
+      urirun_connector_human/store.py:38-41  (__init__)
+
+REFACTOR[1] (ranked by priority):
+  [1] ○ extract_function   → urirun_connector_human/utils/__init__.py
+      WHY: 2 occurrences of 4-line block across 2 files — saves 4 lines
+      FILES: urirun_connector_human/episode.py, urirun_connector_human/store.py
+
+EFFORT_ESTIMATE (total ≈ 0.1h):
+  easy   __init__                            saved=4L  ~8min
+
+METRICS-TARGET:
+  dup_groups:  1 → 0
+  saved_lines: 4 lines recoverable

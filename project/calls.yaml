@@ -1,0 +1,560 @@
+project: /home/tom/github/if-uri/human-connector
+generated_from: code2llm call graph analysis
+stats:
+  total_nodes: 42
+  total_edges: 51
+  modules_count: 9
+nodes:
+  urirun_connector_human.handlers.satisfy_precondition:
+    name: satisfy_precondition
+    module: urirun_connector_human.handlers
+    line: 284
+    cyclomatic_complexity: 14
+    calls_out: 24
+    calls_in: 0
+  demo.demo.run_fail_last:
+    name: run_fail_last
+    module: demo.demo
+    line: 71
+    cyclomatic_complexity: 1
+    calls_out: 12
+    calls_in: 1
+  urirun_connector_human.handlers.request_task:
+    name: request_task
+    module: urirun_connector_human.handlers
+    line: 64
+    cyclomatic_complexity: 5
+    calls_out: 17
+    calls_in: 0
+  demo.demo.reset_state:
+    name: reset_state
+    module: demo.demo
+    line: 33
+    cyclomatic_complexity: 3
+    calls_out: 3
+    calls_in: 3
+  urirun_connector_human._envelope.fail:
+    name: fail
+    module: urirun_connector_human._envelope
+    line: 24
+    cyclomatic_complexity: 2
+    calls_out: 1
+    calls_in: 18
+  demo._shim.dispatch:
+    name: dispatch
+    module: demo._shim
+    line: 68
+    cyclomatic_complexity: 5
+    calls_out: 5
+    calls_in: 6
+  demo.demo.run_serve:
+    name: run_serve
+    module: demo.demo
+    line: 86
+    cyclomatic_complexity: 1
+    calls_out: 10
+    calls_in: 1
+  urirun_connector_human.handlers.poll_task:
+    name: poll_task
+    module: urirun_connector_human.handlers
+    line: 126
+    cyclomatic_complexity: 17
+    calls_out: 23
+    calls_in: 0
+  urirun_connector_human.handlers.resolve_task:
+    name: resolve_task
+    module: urirun_connector_human.handlers
+    line: 196
+    cyclomatic_complexity: 22
+    calls_out: 23
+    calls_in: 0
+  urirun_connector_human.episode._sha:
+    name: _sha
+    module: urirun_connector_human.episode
+    line: 35
+    cyclomatic_complexity: 1
+    calls_out: 3
+    calls_in: 2
+  urirun_connector_human.store._new_id:
+    name: _new_id
+    module: urirun_connector_human.store
+    line: 33
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  demo._shim._dispatch:
+    name: _dispatch
+    module: demo._shim
+    line: 57
+    cyclomatic_complexity: 2
+    calls_out: 1
+    calls_in: 1
+  demo.demo.run_default:
+    name: run_default
+    module: demo.demo
+    line: 50
+    cyclomatic_complexity: 1
+    calls_out: 15
+    calls_in: 1
+  urirun_connector_human.handlers.cancel_task:
+    name: cancel_task
+    module: urirun_connector_human.handlers
+    line: 271
+    cyclomatic_complexity: 4
+    calls_out: 7
+    calls_in: 0
+  urirun_connector_human.connector.resolve_handler:
+    name: resolve_handler
+    module: urirun_connector_human.connector
+    line: 54
+    cyclomatic_complexity: 3
+    calls_out: 2
+    calls_in: 1
+  urirun_connector_human._envelope.ok:
+    name: ok
+    module: urirun_connector_human._envelope
+    line: 18
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 9
+  demo._shim.run_flow:
+    name: run_flow
+    module: demo._shim
+    line: 214
+    cyclomatic_complexity: 12
+    calls_out: 30
+    calls_in: 0
+  urirun_connector_human.store.TaskStore.append_event:
+    name: append_event
+    module: urirun_connector_human.store
+    line: 210
+    cyclomatic_complexity: 1
+    calls_out: 4
+    calls_in: 0
+  urirun_connector_human.handlers._node_of:
+    name: _node_of
+    module: urirun_connector_human.handlers
+    line: 38
+    cyclomatic_complexity: 3
+    calls_out: 2
+    calls_in: 2
+  urirun_connector_human.surface._print_qr:
+    name: _print_qr
+    module: urirun_connector_human.surface
+    line: 361
+    cyclomatic_complexity: 2
+    calls_out: 4
+    calls_in: 1
+  urirun_connector_human.store.TaskStore.cancel:
+    name: cancel
+    module: urirun_connector_human.store
+    line: 196
+    cyclomatic_complexity: 3
+    calls_out: 5
+    calls_in: 0
+  demo._shim._robot:
+    name: _robot
+    module: demo._shim
+    line: 41
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 1
+  urirun_connector_human.store.TaskStore.resolve:
+    name: resolve
+    module: urirun_connector_human.store
+    line: 168
+    cyclomatic_complexity: 5
+    calls_out: 6
+    calls_in: 0
+  urirun_connector_human.store._now:
+    name: _now
+    module: urirun_connector_human.store
+    line: 29
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 5
+  urirun_connector_human.episode.intent_signature:
+    name: intent_signature
+    module: urirun_connector_human.episode
+    line: 39
+    cyclomatic_complexity: 2
+    calls_out: 4
+    calls_in: 1
+  urirun_connector_human._env.get_lan_ip:
+    name: get_lan_ip
+    module: urirun_connector_human._env
+    line: 47
+    cyclomatic_complexity: 4
+    calls_out: 5
+    calls_in: 1
+  demo._shim._inventory:
+    name: _inventory
+    module: demo._shim
+    line: 34
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  demo._shim.await_resolution:
+    name: await_resolution
+    module: demo._shim
+    line: 141
+    cyclomatic_complexity: 4
+    calls_out: 4
+    calls_in: 2
+  demo.demo.start_surface:
+    name: start_surface
+    module: demo.demo
+    line: 44
+    cyclomatic_complexity: 1
+    calls_out: 3
+    calls_in: 1
+  demo._shim._advance:
+    name: _advance
+    module: demo._shim
+    line: 167
+    cyclomatic_complexity: 10
+    calls_out: 18
+    calls_in: 2
+  urirun_connector_human.episode.environment_fingerprint:
+    name: environment_fingerprint
+    module: urirun_connector_human.episode
+    line: 45
+    cyclomatic_complexity: 2
+    calls_out: 3
+    calls_in: 2
+  urirun_connector_human.connector.local_dispatch:
+    name: local_dispatch
+    module: urirun_connector_human.connector
+    line: 62
+    cyclomatic_complexity: 3
+    calls_out: 2
+    calls_in: 0
+  urirun_connector_human.store.TaskStore.claim:
+    name: claim
+    module: urirun_connector_human.store
+    line: 155
+    cyclomatic_complexity: 3
+    calls_out: 5
+    calls_in: 0
+  urirun_connector_human._env.get_lan_url:
+    name: get_lan_url
+    module: urirun_connector_human._env
+    line: 61
+    cyclomatic_complexity: 2
+    calls_out: 2
+    calls_in: 3
+  demo._shim._ensure_satisfied:
+    name: _ensure_satisfied
+    module: demo._shim
+    line: 154
+    cyclomatic_complexity: 6
+    calls_out: 10
+    calls_in: 1
+  demo.demo.main:
+    name: main
+    module: demo.demo
+    line: 101
+    cyclomatic_complexity: 4
+    calls_out: 9
+    calls_in: 0
+  urirun_connector_human.surface.serve:
+    name: serve
+    module: urirun_connector_human.surface
+    line: 488
+    cyclomatic_complexity: 5
+    calls_out: 14
+    calls_in: 0
+  urirun_connector_human.handlers.claim_task:
+    name: claim_task
+    module: urirun_connector_human.handlers
+    line: 253
+    cyclomatic_complexity: 5
+    calls_out: 9
+    calls_in: 0
+  demo._shim.rollback:
+    name: rollback
+    module: demo._shim
+    line: 202
+    cyclomatic_complexity: 4
+    calls_out: 9
+    calls_in: 1
+  urirun_connector_human._env.get_port:
+    name: get_port
+    module: urirun_connector_human._env
+    line: 35
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 3
+  urirun_connector_human.handlers._infer_kind:
+    name: _infer_kind
+    module: urirun_connector_human.handlers
+    line: 50
+    cyclomatic_complexity: 4
+    calls_out: 3
+    calls_in: 1
+  urirun_connector_human.store.TaskStore.create_task:
+    name: create_task
+    module: urirun_connector_human.store
+    line: 102
+    cyclomatic_complexity: 6
+    calls_out: 12
+    calls_in: 0
+edges:
+- caller: demo._shim.dispatch
+  callee: demo._shim._inventory
+  call_type: resolved
+- caller: demo._shim.dispatch
+  callee: demo._shim._robot
+  call_type: resolved
+- caller: demo._shim.dispatch
+  callee: demo._shim._dispatch
+  call_type: resolved
+- caller: demo._shim._ensure_satisfied
+  callee: demo._shim.dispatch
+  call_type: resolved
+- caller: demo._shim._ensure_satisfied
+  callee: demo._shim.await_resolution
+  call_type: resolved
+- caller: demo._shim._advance
+  callee: demo._shim._ensure_satisfied
+  call_type: resolved
+- caller: demo._shim._advance
+  callee: demo._shim.await_resolution
+  call_type: resolved
+- caller: demo._shim._advance
+  callee: demo._shim.dispatch
+  call_type: resolved
+- caller: demo._shim.rollback
+  callee: demo._shim.dispatch
+  call_type: resolved
+- caller: demo._shim.rollback
+  callee: demo._shim._advance
+  call_type: resolved
+- caller: demo._shim.run_flow
+  callee: urirun_connector_human.episode.intent_signature
+  call_type: resolved
+- caller: demo._shim.run_flow
+  callee: urirun_connector_human.episode.environment_fingerprint
+  call_type: resolved
+- caller: demo._shim.run_flow
+  callee: demo._shim.dispatch
+  call_type: resolved
+- caller: demo._shim.run_flow
+  callee: demo._shim._advance
+  call_type: resolved
+- caller: demo.demo.run_default
+  callee: demo.demo.reset_state
+  call_type: resolved
+- caller: demo.demo.run_fail_last
+  callee: demo.demo.reset_state
+  call_type: resolved
+- caller: demo.demo.run_serve
+  callee: demo.demo.reset_state
+  call_type: resolved
+- caller: demo.demo.run_serve
+  callee: demo.demo.start_surface
+  call_type: resolved
+- caller: demo.demo.main
+  callee: demo.demo.run_serve
+  call_type: resolved
+- caller: demo.demo.main
+  callee: demo.demo.run_fail_last
+  call_type: resolved
+- caller: demo.demo.main
+  callee: demo.demo.run_default
+  call_type: resolved
+- caller: demo.demo.main
+  callee: urirun_connector_human._env.get_port
+  call_type: resolved
+- caller: urirun_connector_human.store.TaskStore.create_task
+  callee: urirun_connector_human.store._new_id
+  call_type: resolved
+- caller: urirun_connector_human.store.TaskStore.create_task
+  callee: urirun_connector_human.store._now
+  call_type: resolved
+- caller: urirun_connector_human.store.TaskStore.claim
+  callee: urirun_connector_human.store._now
+  call_type: resolved
+- caller: urirun_connector_human.store.TaskStore.resolve
+  callee: urirun_connector_human.store._now
+  call_type: resolved
+- caller: urirun_connector_human.store.TaskStore.cancel
+  callee: urirun_connector_human.store._now
+  call_type: resolved
+- caller: urirun_connector_human.store.TaskStore.append_event
+  callee: urirun_connector_human.store._now
+  call_type: resolved
+- caller: urirun_connector_human.surface.serve
+  callee: urirun_connector_human._env.get_lan_url
+  call_type: resolved
+- caller: urirun_connector_human.surface.serve
+  callee: urirun_connector_human.surface._print_qr
+  call_type: resolved
+- caller: urirun_connector_human.surface.serve
+  callee: urirun_connector_human._env.get_port
+  call_type: resolved
+- caller: urirun_connector_human.handlers.request_task
+  callee: urirun_connector_human.handlers._node_of
+  call_type: resolved
+- caller: urirun_connector_human.handlers.request_task
+  callee: urirun_connector_human.handlers._infer_kind
+  call_type: resolved
+- caller: urirun_connector_human.handlers.request_task
+  callee: urirun_connector_human._envelope.ok
+  call_type: resolved
+- caller: urirun_connector_human.handlers.request_task
+  callee: urirun_connector_human._envelope.fail
+  call_type: resolved
+- caller: urirun_connector_human.handlers.poll_task
+  callee: urirun_connector_human._envelope.fail
+  call_type: resolved
+- caller: urirun_connector_human.handlers.poll_task
+  callee: urirun_connector_human._envelope.ok
+  call_type: resolved
+- caller: urirun_connector_human.handlers.resolve_task
+  callee: urirun_connector_human._envelope.ok
+  call_type: resolved
+- caller: urirun_connector_human.handlers.claim_task
+  callee: urirun_connector_human._envelope.ok
+  call_type: resolved
+- caller: urirun_connector_human.handlers.claim_task
+  callee: urirun_connector_human._envelope.fail
+  call_type: resolved
+- caller: urirun_connector_human.handlers.cancel_task
+  callee: urirun_connector_human._envelope.ok
+  call_type: resolved
+- caller: urirun_connector_human.handlers.cancel_task
+  callee: urirun_connector_human._envelope.fail
+  call_type: resolved
+- caller: urirun_connector_human.handlers.satisfy_precondition
+  callee: urirun_connector_human.handlers._node_of
+  call_type: resolved
+- caller: urirun_connector_human.handlers.satisfy_precondition
+  callee: urirun_connector_human.episode.environment_fingerprint
+  call_type: resolved
+- caller: urirun_connector_human.handlers.satisfy_precondition
+  callee: urirun_connector_human._envelope.ok
+  call_type: resolved
+- caller: urirun_connector_human.handlers.satisfy_precondition
+  callee: urirun_connector_human._envelope.fail
+  call_type: resolved
+- caller: urirun_connector_human.connector.local_dispatch
+  callee: urirun_connector_human.connector.resolve_handler
+  call_type: resolved
+- caller: urirun_connector_human._env.get_lan_url
+  callee: urirun_connector_human._env.get_port
+  call_type: resolved
+- caller: urirun_connector_human._env.get_lan_url
+  callee: urirun_connector_human._env.get_lan_ip
+  call_type: resolved
+- caller: urirun_connector_human.episode.intent_signature
+  callee: urirun_connector_human.episode._sha
+  call_type: resolved
+- caller: urirun_connector_human.episode.environment_fingerprint
+  callee: urirun_connector_human.episode._sha
+  call_type: resolved
+modules:
+  demo._shim:
+  - demo._shim._advance
+  - demo._shim._dispatch
+  - demo._shim._ensure_satisfied
+  - demo._shim._inventory
+  - demo._shim._robot
+  - demo._shim.await_resolution
+  - demo._shim.dispatch
+  - demo._shim.rollback
+  - demo._shim.run_flow
+  demo.demo:
+  - demo.demo.main
+  - demo.demo.reset_state
+  - demo.demo.run_default
+  - demo.demo.run_fail_last
+  - demo.demo.run_serve
+  - demo.demo.start_surface
+  urirun_connector_human._env:
+  - urirun_connector_human._env.get_lan_ip
+  - urirun_connector_human._env.get_lan_url
+  - urirun_connector_human._env.get_port
+  urirun_connector_human._envelope:
+  - urirun_connector_human._envelope.fail
+  - urirun_connector_human._envelope.ok
+  urirun_connector_human.connector:
+  - urirun_connector_human.connector.local_dispatch
+  - urirun_connector_human.connector.resolve_handler
+  urirun_connector_human.episode:
+  - urirun_connector_human.episode._sha
+  - urirun_connector_human.episode.environment_fingerprint
+  - urirun_connector_human.episode.intent_signature
+  urirun_connector_human.handlers:
+  - urirun_connector_human.handlers._infer_kind
+  - urirun_connector_human.handlers._node_of
+  - urirun_connector_human.handlers.cancel_task
+  - urirun_connector_human.handlers.claim_task
+  - urirun_connector_human.handlers.poll_task
+  - urirun_connector_human.handlers.request_task
+  - urirun_connector_human.handlers.resolve_task
+  - urirun_connector_human.handlers.satisfy_precondition
+  urirun_connector_human.store:
+  - urirun_connector_human.store.TaskStore.append_event
+  - urirun_connector_human.store.TaskStore.cancel
+  - urirun_connector_human.store.TaskStore.claim
+  - urirun_connector_human.store.TaskStore.create_task
+  - urirun_connector_human.store.TaskStore.resolve
+  - urirun_connector_human.store._new_id
+  - urirun_connector_human.store._now
+  urirun_connector_human.surface:
+  - urirun_connector_human.surface._print_qr
+  - urirun_connector_human.surface.serve
+entry_points:
+- demo._shim.EventBus.__init__
+- demo._shim.EventBus.drain
+- demo._shim.EventBus.note
+- demo._shim.EventBus.step
+- demo._shim.run_flow
+- demo._shim.start_auto_worker
+- demo.demo.main
+- urirun_connector_human._env._load_dotenv
+- urirun_connector_human.connector._bind
+- urirun_connector_human.connector.build_connector
+- urirun_connector_human.connector.local_dispatch
+- urirun_connector_human.episode.TwinMemory.__init__
+- urirun_connector_human.episode.TwinMemory._flush
+- urirun_connector_human.episode.TwinMemory._load
+- urirun_connector_human.episode.TwinMemory.drift
+- urirun_connector_human.episode.TwinMemory.forget
+- urirun_connector_human.episode.TwinMemory.known_good_episode
+- urirun_connector_human.episode.TwinMemory.recall_proof
+- urirun_connector_human.episode.TwinMemory.remember_episode
+- urirun_connector_human.episode.TwinMemory.remember_proof
+- urirun_connector_human.handlers.cancel_task
+- urirun_connector_human.handlers.claim_task
+- urirun_connector_human.handlers.poll_task
+- urirun_connector_human.handlers.request_task
+- urirun_connector_human.handlers.resolve_task
+- urirun_connector_human.handlers.satisfy_precondition
+- urirun_connector_human.store.TaskStore.__init__
+- urirun_connector_human.store.TaskStore._conn
+- urirun_connector_human.store.TaskStore._init
+- urirun_connector_human.store.TaskStore._row_to_task
+- urirun_connector_human.store.TaskStore.append_event
+- urirun_connector_human.store.TaskStore.cancel
+- urirun_connector_human.store.TaskStore.claim
+- urirun_connector_human.store.TaskStore.create_task
+- urirun_connector_human.store.TaskStore.events_since
+- urirun_connector_human.store.TaskStore.get_task
+- urirun_connector_human.store.TaskStore.latest_seq
+- urirun_connector_human.store.TaskStore.list_open
+- urirun_connector_human.store.TaskStore.resolve
+- urirun_connector_human.surface.Handler._json
+- urirun_connector_human.surface.Handler._send
+- urirun_connector_human.surface.Handler.do_GET
+- urirun_connector_human.surface.Handler.do_POST
+- urirun_connector_human.surface.Handler.log_message
+- urirun_connector_human.surface.serve
+- urirun_connector_human.urirun_bridge.cancel_task
+- urirun_connector_human.urirun_bridge.claim_task
+- urirun_connector_human.urirun_bridge.poll_task
+- urirun_connector_human.urirun_bridge.request_task
+- urirun_connector_human.urirun_bridge.resolve_task
+- urirun_connector_human.urirun_bridge.satisfy_precondition
+- urirun_connector_human.urirun_bridge.urirun_bindings

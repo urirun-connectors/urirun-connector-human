@@ -1,0 +1,981 @@
+name: Code Quality Improvement
+project_name: ''
+project_type: prefactoring
+domain: dev-tools
+goal: Improve code quality using prefact
+goals:
+- Fix all prefact-detected issues
+- Improve code maintainability
+- Ensure consistent code style
+quality_gates:
+- metric: Prefact Issues
+  threshold: '0'
+sprints:
+- id: sprint-1
+  name: Code Quality Improvements
+  duration: 2 weeks
+  objectives:
+  - Fix code quality issues
+  task_patterns:
+  - id: ticket-8e7f6e65
+    name: Fix relative-imports issues
+    description: Resolve 6 relative-imports issues in urirun_connector_human/__init__.py
+    task_type: prefactor
+    priority: high
+    estimate: 2d
+    files:
+    - urirun_connector_human/__init__.py
+    rule_id: relative-imports
+    count: 6
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-bd2eb9d2
+    name: Fix import-optimization issues
+    description: Resolve 3 import-optimization issues in urirun_connector_human/__init__.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/__init__.py
+    rule_id: import-optimization
+    count: 3
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-4c8bd773
+    name: Fix no-relative-imports issues
+    description: Resolve 3 no-relative-imports issues in urirun_connector_human/__init__.py
+    task_type: bugfix
+    priority: critical
+    estimate: 1d
+    files:
+    - urirun_connector_human/__init__.py
+    rule_id: no-relative-imports
+    count: 3
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-851e3e5e
+    name: Fix ast-unused-imports issues
+    description: Resolve 3 ast-unused-imports issues in urirun_connector_human/_env.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/_env.py
+    rule_id: ast-unused-imports
+    count: 3
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-2359c7a1
+    name: Fix ast-sorted-imports issues
+    description: Resolve 1 ast-sorted-imports issues in urirun_connector_human/_env.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/_env.py
+    rule_id: ast-sorted-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-2c2f27d1
+    name: Fix magic-numbers issues
+    description: Resolve 1 magic-numbers issues in urirun_connector_human/_env.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/_env.py
+    rule_id: magic-numbers
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-33088d1d
+    name: Fix ast-unused-imports issues
+    description: Resolve 4 ast-unused-imports issues in demo/demo.py
+    task_type: prefactor
+    priority: medium
+    estimate: 2d
+    files:
+    - demo/demo.py
+    rule_id: ast-unused-imports
+    count: 4
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-caa83965
+    name: Fix ast-sorted-imports issues
+    description: Resolve 1 ast-sorted-imports issues in demo/demo.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - demo/demo.py
+    rule_id: ast-sorted-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-1ecf3042
+    name: Fix ast-print-statements issues
+    description: Resolve 18 ast-print-statements issues in demo/demo.py
+    task_type: prefactor
+    priority: high
+    estimate: 3d
+    files:
+    - demo/demo.py
+    rule_id: ast-print-statements
+    count: 18
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-6eadb463
+    name: Fix ruff-unused-imports issues
+    description: Resolve 2 ruff-unused-imports issues in demo/demo.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - demo/demo.py
+    rule_id: ruff-unused-imports
+    count: 2
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-f5b07752
+    name: Fix ruff-print-statements issues
+    description: Resolve 18 ruff-print-statements issues in demo/demo.py
+    task_type: prefactor
+    priority: high
+    estimate: 3d
+    files:
+    - demo/demo.py
+    rule_id: ruff-print-statements
+    count: 18
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-919401d4
+    name: Fix ruff-sorted-imports issues
+    description: Resolve 1 ruff-sorted-imports issues in demo/demo.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - demo/demo.py
+    rule_id: ruff-sorted-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-774fe2b8
+    name: Fix string-concat-fstring issues
+    description: Resolve 4 string-concat-fstring issues in demo/demo.py
+    task_type: prefactor
+    priority: medium
+    estimate: 2d
+    files:
+    - demo/demo.py
+    rule_id: string-concat-fstring
+    count: 4
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-9540b970
+    name: Fix unused-imports issues
+    description: Resolve 2 unused-imports issues in demo/demo.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - demo/demo.py
+    rule_id: unused-imports
+    count: 2
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-89e7d104
+    name: Fix magic-numbers issues
+    description: Resolve 0 magic-numbers issues in demo/demo.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - demo/demo.py
+    rule_id: magic-numbers
+    count: 0
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-aa49707d
+    name: Fix ai-boilerplate issues
+    description: Resolve 0 ai-boilerplate issues in demo/demo.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - demo/demo.py
+    rule_id: ai-boilerplate
+    count: 0
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-f3579d34
+    name: Fix import-optimization issues
+    description: Resolve 0 import-optimization issues in demo/demo.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - demo/demo.py
+    rule_id: import-optimization
+    count: 0
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-8cd2b4c0
+    name: Fix ast-unused-imports issues
+    description: Resolve 3 ast-unused-imports issues in demo/_shim.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - demo/_shim.py
+    rule_id: ast-unused-imports
+    count: 3
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-adf51e72
+    name: Fix ast-sorted-imports issues
+    description: Resolve 1 ast-sorted-imports issues in demo/_shim.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - demo/_shim.py
+    rule_id: ast-sorted-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-76d16b39
+    name: Fix ast-print-statements issues
+    description: Resolve 8 ast-print-statements issues in demo/_shim.py
+    task_type: prefactor
+    priority: high
+    estimate: 2d
+    files:
+    - demo/_shim.py
+    rule_id: ast-print-statements
+    count: 8
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-0c9a6a53
+    name: Fix ast-missing-return-type issues
+    description: Resolve 2 ast-missing-return-type issues in demo/_shim.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - demo/_shim.py
+    rule_id: ast-missing-return-type
+    count: 2
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-06b8d5e2
+    name: Fix ruff-print-statements issues
+    description: Resolve 8 ruff-print-statements issues in demo/_shim.py
+    task_type: prefactor
+    priority: high
+    estimate: 2d
+    files:
+    - demo/_shim.py
+    rule_id: ruff-print-statements
+    count: 8
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-5644d91b
+    name: Fix smart-return-type issues
+    description: Resolve 2 smart-return-type issues in demo/_shim.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - demo/_shim.py
+    rule_id: smart-return-type
+    count: 2
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-f375d285
+    name: Fix string-concat-fstring issues
+    description: Resolve 2 string-concat-fstring issues in demo/_shim.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - demo/_shim.py
+    rule_id: string-concat-fstring
+    count: 2
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-060f28c4
+    name: Fix magic-numbers issues
+    description: Resolve 5 magic-numbers issues in demo/_shim.py
+    task_type: prefactor
+    priority: medium
+    estimate: 2d
+    files:
+    - demo/_shim.py
+    rule_id: magic-numbers
+    count: 5
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-454987e5
+    name: Fix import-optimization issues
+    description: Resolve 1 import-optimization issues in demo/_shim.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - demo/_shim.py
+    rule_id: import-optimization
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-7e0bac3f
+    name: Fix ast-unused-imports issues
+    description: Resolve 3 ast-unused-imports issues in urirun_connector_human/_envelope.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/_envelope.py
+    rule_id: ast-unused-imports
+    count: 3
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-d1776246
+    name: Fix relative-imports issues
+    description: Resolve 6 relative-imports issues in urirun_connector_human/connector.py
+    task_type: prefactor
+    priority: high
+    estimate: 2d
+    files:
+    - urirun_connector_human/connector.py
+    rule_id: relative-imports
+    count: 6
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-6f2ae909
+    name: Fix ast-unused-imports issues
+    description: Resolve 3 ast-unused-imports issues in urirun_connector_human/connector.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/connector.py
+    rule_id: ast-unused-imports
+    count: 3
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-0b49668a
+    name: Fix ast-string-concat issues
+    description: Resolve 2 ast-string-concat issues in urirun_connector_human/connector.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/connector.py
+    rule_id: ast-string-concat
+    count: 2
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-0c568ab5
+    name: Fix ast-missing-return-type issues
+    description: Resolve 1 ast-missing-return-type issues in urirun_connector_human/connector.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/connector.py
+    rule_id: ast-missing-return-type
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-1c08440d
+    name: Fix smart-return-type issues
+    description: Resolve 1 smart-return-type issues in urirun_connector_human/connector.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/connector.py
+    rule_id: smart-return-type
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-9c4d263d
+    name: Fix string-concat-fstring issues
+    description: Resolve 4 string-concat-fstring issues in urirun_connector_human/connector.py
+    task_type: prefactor
+    priority: medium
+    estimate: 2d
+    files:
+    - urirun_connector_human/connector.py
+    rule_id: string-concat-fstring
+    count: 4
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-429bb91f
+    name: Fix llm-generated-code issues
+    description: Resolve 1 llm-generated-code issues in urirun_connector_human/connector.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/connector.py
+    rule_id: llm-generated-code
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-ebde029f
+    name: Fix import-optimization issues
+    description: Resolve 2 import-optimization issues in urirun_connector_human/connector.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/connector.py
+    rule_id: import-optimization
+    count: 2
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-8affd710
+    name: Fix no-relative-imports issues
+    description: Resolve 3 no-relative-imports issues in urirun_connector_human/connector.py
+    task_type: bugfix
+    priority: critical
+    estimate: 1d
+    files:
+    - urirun_connector_human/connector.py
+    rule_id: no-relative-imports
+    count: 3
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-cb58598f
+    name: Fix ast-unused-imports issues
+    description: Resolve 6 ast-unused-imports issues in urirun_connector_human/episode.py
+    task_type: prefactor
+    priority: high
+    estimate: 2d
+    files:
+    - urirun_connector_human/episode.py
+    rule_id: ast-unused-imports
+    count: 6
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-f60b4271
+    name: Fix ast-sorted-imports issues
+    description: Resolve 1 ast-sorted-imports issues in urirun_connector_human/episode.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/episode.py
+    rule_id: ast-sorted-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-08d3811f
+    name: Fix ruff-unused-imports issues
+    description: Resolve 1 ruff-unused-imports issues in urirun_connector_human/episode.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/episode.py
+    rule_id: ruff-unused-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-69678411
+    name: Fix unused-imports issues
+    description: Resolve 2 unused-imports issues in urirun_connector_human/episode.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/episode.py
+    rule_id: unused-imports
+    count: 2
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-e1e6b10d
+    name: Fix magic-numbers issues
+    description: Resolve 1 magic-numbers issues in urirun_connector_human/episode.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/episode.py
+    rule_id: magic-numbers
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-951768a3
+    name: Fix import-optimization issues
+    description: Resolve 1 import-optimization issues in urirun_connector_human/episode.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/episode.py
+    rule_id: import-optimization
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-008020d7
+    name: Fix relative-imports issues
+    description: Resolve 6 relative-imports issues in urirun_connector_human/handlers.py
+    task_type: prefactor
+    priority: high
+    estimate: 2d
+    files:
+    - urirun_connector_human/handlers.py
+    rule_id: relative-imports
+    count: 6
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-54766f30
+    name: Fix ast-unused-imports issues
+    description: Resolve 6 ast-unused-imports issues in urirun_connector_human/handlers.py
+    task_type: prefactor
+    priority: high
+    estimate: 2d
+    files:
+    - urirun_connector_human/handlers.py
+    rule_id: ast-unused-imports
+    count: 6
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-66064847
+    name: Fix ast-sorted-imports issues
+    description: Resolve 1 ast-sorted-imports issues in urirun_connector_human/handlers.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/handlers.py
+    rule_id: ast-sorted-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-25478053
+    name: Fix ruff-unused-imports issues
+    description: Resolve 1 ruff-unused-imports issues in urirun_connector_human/handlers.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/handlers.py
+    rule_id: ruff-unused-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-69f14196
+    name: Fix unused-imports issues
+    description: Resolve 2 unused-imports issues in urirun_connector_human/handlers.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/handlers.py
+    rule_id: unused-imports
+    count: 2
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-1e2e91f4
+    name: Fix import-optimization issues
+    description: Resolve 2 import-optimization issues in urirun_connector_human/handlers.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/handlers.py
+    rule_id: import-optimization
+    count: 2
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-bdd6b75a
+    name: Fix no-relative-imports issues
+    description: Resolve 3 no-relative-imports issues in urirun_connector_human/handlers.py
+    task_type: bugfix
+    priority: critical
+    estimate: 1d
+    files:
+    - urirun_connector_human/handlers.py
+    rule_id: no-relative-imports
+    count: 3
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-23872733
+    name: Fix ast-unused-imports issues
+    description: Resolve 3 ast-unused-imports issues in urirun_connector_human/store.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/store.py
+    rule_id: ast-unused-imports
+    count: 3
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-3e27e276
+    name: Fix ast-sorted-imports issues
+    description: Resolve 1 ast-sorted-imports issues in urirun_connector_human/store.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/store.py
+    rule_id: ast-sorted-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-d69e7f3b
+    name: Fix magic-numbers issues
+    description: Resolve 1 magic-numbers issues in urirun_connector_human/store.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/store.py
+    rule_id: magic-numbers
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-63f64109
+    name: Fix relative-imports issues
+    description: Resolve 6 relative-imports issues in urirun_connector_human/urirun_bridge.py
+    task_type: prefactor
+    priority: high
+    estimate: 2d
+    files:
+    - urirun_connector_human/urirun_bridge.py
+    rule_id: relative-imports
+    count: 6
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-cee50ec5
+    name: Fix ast-unused-imports issues
+    description: Resolve 6 ast-unused-imports issues in urirun_connector_human/urirun_bridge.py
+    task_type: prefactor
+    priority: high
+    estimate: 2d
+    files:
+    - urirun_connector_human/urirun_bridge.py
+    rule_id: ast-unused-imports
+    count: 6
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-393a68eb
+    name: Fix ast-sorted-imports issues
+    description: Resolve 1 ast-sorted-imports issues in urirun_connector_human/urirun_bridge.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/urirun_bridge.py
+    rule_id: ast-sorted-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-30b53449
+    name: Fix ruff-unused-imports issues
+    description: Resolve 1 ruff-unused-imports issues in urirun_connector_human/urirun_bridge.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/urirun_bridge.py
+    rule_id: ruff-unused-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-c5afc138
+    name: Fix ruff-sorted-imports issues
+    description: Resolve 1 ruff-sorted-imports issues in urirun_connector_human/urirun_bridge.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/urirun_bridge.py
+    rule_id: ruff-sorted-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-985e57ba
+    name: Fix unused-imports issues
+    description: Resolve 2 unused-imports issues in urirun_connector_human/urirun_bridge.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/urirun_bridge.py
+    rule_id: unused-imports
+    count: 2
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-e9bbdeb2
+    name: Fix no-relative-imports issues
+    description: Resolve 3 no-relative-imports issues in urirun_connector_human/urirun_bridge.py
+    task_type: bugfix
+    priority: critical
+    estimate: 1d
+    files:
+    - urirun_connector_human/urirun_bridge.py
+    rule_id: no-relative-imports
+    count: 3
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-89bd09f0
+    name: Fix relative-imports issues
+    description: Resolve 6 relative-imports issues in urirun_connector_human/surface.py
+    task_type: prefactor
+    priority: high
+    estimate: 2d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: relative-imports
+    count: 6
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-f0e71dd3
+    name: Fix ast-unused-imports issues
+    description: Resolve 6 ast-unused-imports issues in urirun_connector_human/surface.py
+    task_type: prefactor
+    priority: high
+    estimate: 2d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: ast-unused-imports
+    count: 6
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-296e91fe
+    name: Fix ast-sorted-imports issues
+    description: Resolve 1 ast-sorted-imports issues in urirun_connector_human/surface.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: ast-sorted-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-0047fdd8
+    name: Fix ast-print-statements issues
+    description: Resolve 7 ast-print-statements issues in urirun_connector_human/surface.py
+    task_type: prefactor
+    priority: high
+    estimate: 2d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: ast-print-statements
+    count: 7
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-fe85df68
+    name: Fix ast-missing-return-type issues
+    description: Resolve 1 ast-missing-return-type issues in urirun_connector_human/surface.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: ast-missing-return-type
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-c3bb1d11
+    name: Fix ruff-unused-imports issues
+    description: Resolve 1 ruff-unused-imports issues in urirun_connector_human/surface.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: ruff-unused-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-b53ee19e
+    name: Fix ruff-print-statements issues
+    description: Resolve 7 ruff-print-statements issues in urirun_connector_human/surface.py
+    task_type: prefactor
+    priority: high
+    estimate: 2d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: ruff-print-statements
+    count: 7
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-603c5cf9
+    name: Fix ruff-sorted-imports issues
+    description: Resolve 1 ruff-sorted-imports issues in urirun_connector_human/surface.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: ruff-sorted-imports
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-8228e109
+    name: Fix smart-return-type issues
+    description: Resolve 1 smart-return-type issues in urirun_connector_human/surface.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: smart-return-type
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-b90407fc
+    name: Fix unused-imports issues
+    description: Resolve 2 unused-imports issues in urirun_connector_human/surface.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: unused-imports
+    count: 2
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-4ef2e5e0
+    name: Fix magic-numbers issues
+    description: Resolve 13 magic-numbers issues in urirun_connector_human/surface.py
+    task_type: prefactor
+    priority: high
+    estimate: 3d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: magic-numbers
+    count: 13
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-d7a0a939
+    name: Fix ai-boilerplate issues
+    description: Resolve 1 ai-boilerplate issues in urirun_connector_human/surface.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: ai-boilerplate
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-5b09928c
+    name: Fix string-formatting issues
+    description: Resolve 1 string-formatting issues in urirun_connector_human/surface.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: string-formatting
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-0fd809fc
+    name: Fix import-optimization issues
+    description: Resolve 2 import-optimization issues in urirun_connector_human/surface.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: import-optimization
+    count: 2
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-56cc1a02
+    name: Fix no-relative-imports issues
+    description: Resolve 0 no-relative-imports issues in urirun_connector_human/surface.py
+    task_type: bugfix
+    priority: critical
+    estimate: 1d
+    files:
+    - urirun_connector_human/surface.py
+    rule_id: no-relative-imports
+    count: 0
+    model_hints:
+      planning: balanced
+      implementation: balanced

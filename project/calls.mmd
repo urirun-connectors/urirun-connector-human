@@ -1,0 +1,113 @@
+flowchart LR
+%% generated in 0.00s
+    subgraph demo___shim
+        demo___shim__dispatch["dispatch"]
+        demo___shim___dispatch["_dispatch"]
+        demo___shim__run_flow["run_flow"]
+        demo___shim___robot["_robot"]
+        demo___shim___inventory["_inventory"]
+        demo___shim__await_resolution["await_resolution"]
+        demo___shim___advance["_advance"]
+        demo___shim___ensure_satisfied["_ensure_satisfied"]
+        demo___shim__rollback["rollback"]
+    end
+    subgraph demo__demo
+        demo__demo__run_fail_last["run_fail_last"]
+        demo__demo__reset_state["reset_state"]
+        demo__demo__run_serve["run_serve"]
+        demo__demo__run_default["run_default"]
+        demo__demo__start_surface["start_surface"]
+        demo__demo__main["main"]
+    end
+    subgraph urirun_connector_human___env
+        urirun_connector_human___env__get_lan_ip["get_lan_ip"]
+        urirun_connector_human___env__get_lan_url["get_lan_url"]
+        urirun_connector_human___env__get_port["get_port"]
+    end
+    subgraph urirun_connector_human___envelope
+        urirun_connector_human___envelope__fail["fail"]
+        urirun_connector_human___envelope__ok["ok"]
+    end
+    subgraph urirun_connector_human__connector
+        urirun_connector_human__connector__resolve_handler["resolve_handler"]
+        urirun_connector_human__connector__local_dispatch["local_dispatch"]
+    end
+    subgraph urirun_connector_human__episode
+        urirun_connector_human__episode___sha["_sha"]
+        urirun_connector_human__episode__intent_signature["intent_signature"]
+        urirun_connector_human__episode__environment_fingerprint["environment_fingerprint"]
+    end
+    subgraph urirun_connector_human__handlers
+        urirun_connector_human__handlers__satisfy_precondition["satisfy_precondition"]
+        urirun_connector_human__handlers__request_task["request_task"]
+        urirun_connector_human__handlers__poll_task["poll_task"]
+        urirun_connector_human__handlers__resolve_task["resolve_task"]
+        urirun_connector_human__handlers__cancel_task["cancel_task"]
+        urirun_connector_human__handlers___node_of["_node_of"]
+        urirun_connector_human__handlers__claim_task["claim_task"]
+        urirun_connector_human__handlers___infer_kind["_infer_kind"]
+    end
+    subgraph urirun_connector_human__store
+        urirun_connector_human__store___new_id["_new_id"]
+        urirun_connector_human__store__TaskStore__append_event["append_event"]
+        urirun_connector_human__store__TaskStore__cancel["cancel"]
+        urirun_connector_human__store__TaskStore__resolve["resolve"]
+        urirun_connector_human__store___now["_now"]
+        urirun_connector_human__store__TaskStore__claim["claim"]
+        urirun_connector_human__store__TaskStore__create_task["create_task"]
+    end
+    subgraph urirun_connector_human__surface
+        urirun_connector_human__surface___print_qr["_print_qr"]
+        urirun_connector_human__surface__serve["serve"]
+    end
+    demo___shim__dispatch --> demo___shim___inventory
+    demo___shim__dispatch --> demo___shim___robot
+    demo___shim__dispatch --> demo___shim___dispatch
+    demo___shim___ensure_satisfied --> demo___shim__dispatch
+    demo___shim___ensure_satisfied --> demo___shim__await_resolution
+    demo___shim___advance --> demo___shim___ensure_satisfied
+    demo___shim___advance --> demo___shim__await_resolution
+    demo___shim___advance --> demo___shim__dispatch
+    demo___shim__rollback --> demo___shim__dispatch
+    demo___shim__rollback --> demo___shim___advance
+    demo___shim__run_flow --> urirun_connector_human__episode__intent_signature
+    demo___shim__run_flow --> urirun_connector_human__episode__environment_fingerprint
+    demo___shim__run_flow --> demo___shim__dispatch
+    demo___shim__run_flow --> demo___shim___advance
+    demo__demo__run_default --> demo__demo__reset_state
+    demo__demo__run_fail_last --> demo__demo__reset_state
+    demo__demo__run_serve --> demo__demo__reset_state
+    demo__demo__run_serve --> demo__demo__start_surface
+    demo__demo__main --> demo__demo__run_serve
+    demo__demo__main --> demo__demo__run_fail_last
+    demo__demo__main --> demo__demo__run_default
+    demo__demo__main --> urirun_connector_human___env__get_port
+    urirun_connector_human__store__TaskStore__create_task --> urirun_connector_human__store___new_id
+    urirun_connector_human__store__TaskStore__create_task --> urirun_connector_human__store___now
+    urirun_connector_human__store__TaskStore__claim --> urirun_connector_human__store___now
+    urirun_connector_human__store__TaskStore__resolve --> urirun_connector_human__store___now
+    urirun_connector_human__store__TaskStore__cancel --> urirun_connector_human__store___now
+    urirun_connector_human__store__TaskStore__append_event --> urirun_connector_human__store___now
+    urirun_connector_human__surface__serve --> urirun_connector_human___env__get_lan_url
+    urirun_connector_human__surface__serve --> urirun_connector_human__surface___print_qr
+    urirun_connector_human__surface__serve --> urirun_connector_human___env__get_port
+    urirun_connector_human__handlers__request_task --> urirun_connector_human__handlers___node_of
+    urirun_connector_human__handlers__request_task --> urirun_connector_human__handlers___infer_kind
+    urirun_connector_human__handlers__request_task --> urirun_connector_human___envelope__ok
+    urirun_connector_human__handlers__request_task --> urirun_connector_human___envelope__fail
+    urirun_connector_human__handlers__poll_task --> urirun_connector_human___envelope__fail
+    urirun_connector_human__handlers__poll_task --> urirun_connector_human___envelope__ok
+    urirun_connector_human__handlers__resolve_task --> urirun_connector_human___envelope__ok
+    urirun_connector_human__handlers__claim_task --> urirun_connector_human___envelope__ok
+    urirun_connector_human__handlers__claim_task --> urirun_connector_human___envelope__fail
+    urirun_connector_human__handlers__cancel_task --> urirun_connector_human___envelope__ok
+    urirun_connector_human__handlers__cancel_task --> urirun_connector_human___envelope__fail
+    urirun_connector_human__handlers__satisfy_precondition --> urirun_connector_human__handlers___node_of
+    urirun_connector_human__handlers__satisfy_precondition --> urirun_connector_human__episode__environment_fingerprint
+    urirun_connector_human__handlers__satisfy_precondition --> urirun_connector_human___envelope__ok
+    urirun_connector_human__handlers__satisfy_precondition --> urirun_connector_human___envelope__fail
+    urirun_connector_human__connector__local_dispatch --> urirun_connector_human__connector__resolve_handler
+    urirun_connector_human___env__get_lan_url --> urirun_connector_human___env__get_port
+    urirun_connector_human___env__get_lan_url --> urirun_connector_human___env__get_lan_ip
+    urirun_connector_human__episode__intent_signature --> urirun_connector_human__episode___sha
+    urirun_connector_human__episode__environment_fingerprint --> urirun_connector_human__episode___sha

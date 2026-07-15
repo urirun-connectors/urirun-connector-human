@@ -1,0 +1,151 @@
+# code2llm | 18f 2301L | python:11,txt:2,shell:2,json:2,toml:1 | 2026-07-14
+# generated in 0.01s
+# CC̅=3.6 | critical:3/84 | dups:0 | cycles:0
+
+HEALTH[3]:
+  🟡 CC    do_GET CC=18 (limit:15)
+  🟡 CC    poll_task CC=17 (limit:15)
+  🟡 CC    resolve_task CC=22 (limit:15)
+
+REFACTOR[1]:
+  1. split 3 high-CC methods  (CC>15)
+
+PIPELINES[50]:
+  [1] Src [__init__]: __init__
+      PURITY: 100% pure
+  [2] Src [drain]: drain
+      PURITY: 100% pure
+  [3] Src [step]: step
+      PURITY: 100% pure
+  [4] Src [note]: note
+      PURITY: 100% pure
+  [5] Src [start_auto_worker]: start_auto_worker
+      PURITY: 100% pure
+  [6] Src [run_flow]: run_flow → intent_signature → _sha
+      PURITY: 100% pure
+  [7] Src [main]: main → run_serve → reset_state
+      PURITY: 100% pure
+  [8] Src [request_task]: request_task
+      PURITY: 100% pure
+  [9] Src [poll_task]: poll_task
+      PURITY: 100% pure
+  [10] Src [resolve_task]: resolve_task
+      PURITY: 100% pure
+  [11] Src [cancel_task]: cancel_task
+      PURITY: 100% pure
+  [12] Src [claim_task]: claim_task
+      PURITY: 100% pure
+  [13] Src [satisfy_precondition]: satisfy_precondition
+      PURITY: 100% pure
+  [14] Src [__init__]: __init__
+      PURITY: 100% pure
+  [15] Src [_conn]: _conn
+      PURITY: 100% pure
+  [16] Src [_init]: _init
+      PURITY: 100% pure
+  [17] Src [create_task]: create_task → _new_id
+      PURITY: 100% pure
+  [18] Src [get_task]: get_task
+      PURITY: 100% pure
+  [19] Src [list_open]: list_open
+      PURITY: 100% pure
+  [20] Src [claim]: claim → _now
+      PURITY: 100% pure
+  [21] Src [resolve]: resolve → _now
+      PURITY: 100% pure
+  [22] Src [cancel]: cancel → _now
+      PURITY: 100% pure
+  [23] Src [append_event]: append_event → _now
+      PURITY: 100% pure
+  [24] Src [events_since]: events_since
+      PURITY: 100% pure
+  [25] Src [latest_seq]: latest_seq
+      PURITY: 100% pure
+  [26] Src [_row_to_task]: _row_to_task
+      PURITY: 100% pure
+  [27] Src [_send]: _send
+      PURITY: 100% pure
+  [28] Src [_json]: _json
+      PURITY: 100% pure
+  [29] Src [do_GET]: do_GET → _qr_png
+      PURITY: 100% pure
+  [30] Src [do_POST]: do_POST
+      PURITY: 100% pure
+  [31] Src [serve]: serve → get_lan_url → get_port
+      PURITY: 100% pure
+  [32] Src [request_task]: request_task → _node_of
+      PURITY: 100% pure
+  [33] Src [poll_task]: poll_task → fail
+      PURITY: 100% pure
+  [34] Src [resolve_task]: resolve_task → ok
+      PURITY: 100% pure
+  [35] Src [claim_task]: claim_task → ok
+      PURITY: 100% pure
+  [36] Src [cancel_task]: cancel_task → ok
+      PURITY: 100% pure
+  [37] Src [satisfy_precondition]: satisfy_precondition → _node_of
+      PURITY: 100% pure
+  [38] Src [_bind]: _bind
+      PURITY: 100% pure
+  [39] Src [local_dispatch]: local_dispatch → resolve_handler
+      PURITY: 100% pure
+  [40] Src [build_connector]: build_connector
+      PURITY: 100% pure
+  [41] Src [_load_dotenv]: _load_dotenv
+      PURITY: 100% pure
+  [42] Src [__init__]: __init__
+      PURITY: 100% pure
+  [43] Src [_load]: _load
+      PURITY: 100% pure
+  [44] Src [_flush]: _flush
+      PURITY: 100% pure
+  [45] Src [remember_episode]: remember_episode
+      PURITY: 100% pure
+  [46] Src [known_good_episode]: known_good_episode
+      PURITY: 100% pure
+  [47] Src [remember_proof]: remember_proof
+      PURITY: 100% pure
+  [48] Src [recall_proof]: recall_proof
+      PURITY: 100% pure
+  [49] Src [drift]: drift
+      PURITY: 100% pure
+  [50] Src [forget]: forget
+      PURITY: 100% pure
+
+LAYERS:
+  demo/                           CC̄=3.6    ←in:0  →out:3
+  │ _shim                      260L  1C   14m  CC=12     ←0
+  │ demo                       120L  0C    6m  CC=4      ←0
+  │
+  urirun_connector_human/         CC̄=3.6    ←in:3  →out:0
+  │ !! surface                    517L  1C    8m  CC=18     ←0
+  │ !! handlers                   366L  0C    9m  CC=22     ←0
+  │ store                      267L  1C   15m  CC=10     ←0
+  │ urirun_bridge              220L  0C    7m  CC=1      ←0
+  │ episode                    120L  1C   12m  CC=4      ←2
+  │ connector                   90L  0C    4m  CC=4      ←0
+  │ _env                        63L  0C    6m  CC=9      ←2
+  │ bindings.json               51L  0C    0m  CC=0.0    ←0
+  │ _envelope                   36L  0C    3m  CC=2      ←1
+  │ __init__                    24L  0C    0m  CC=0.0    ←0
+  │
+  ./                              CC̄=0.0    ←in:0  →out:0
+  │ project.sh                  66L  0C    0m  CC=0.0    ←0
+  │ pyproject.toml              13L  0C    0m  CC=0.0    ←0
+  │ local.dev.txt                8L  0C    0m  CC=0.0    ←0
+  │ tree.sh                      4L  0C    0m  CC=0.0    ←0
+  │ requirements.txt             2L  0C    0m  CC=0.0    ←0
+  │
+  flows/                          CC̄=0.0    ←in:0  →out:0
+  │ fulfillment_cell.flow.json    74L  0C    0m  CC=0.0    ←0
+  │
+
+COUPLING:
+                                            demo  urirun_connector_human
+                    demo                      ──                       3
+  urirun_connector_human                      ←3                      ──
+  CYCLES: none
+
+EXTERNAL:
+  validation: run `vallm batch .` → validation.toon
+  duplication: run `redup scan .` → duplication.toon

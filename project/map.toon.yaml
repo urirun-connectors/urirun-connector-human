@@ -1,0 +1,112 @@
+# human-connector | 18f 2301L | txt:2,toml:1,shell:2,python:11,json:2 | 2026-07-14
+# generated in 0.00s
+# stats: 84 func | 0 cls | 18 mod | CC̄=3.6 | critical:3 | cycles:0
+# alerts[5]: fan-out Handler.do_GET=23; CC resolve_task=22; fan-out run_flow=19; CC Handler.do_GET=18; CC poll_task=17
+# hotspots[5]: Handler.do_GET fan=23; run_flow fan=19; Handler.do_POST fan=16; satisfy_precondition fan=13; _load_dotenv fan=12
+# evolution: CC̄ 3.6→3.6 (flat 0.0)
+# Keys: M=modules, D=details, i=imports, e=exports, c=classes, f=functions, m=methods
+M[18]:
+  demo/_shim.py,260
+  demo/demo.py,120
+  flows/fulfillment_cell.flow.json,74
+  local.dev.txt,8
+  project.sh,66
+  pyproject.toml,13
+  requirements.txt,2
+  tree.sh,4
+  urirun_connector_human/__init__.py,24
+  urirun_connector_human/_env.py,63
+  urirun_connector_human/_envelope.py,36
+  urirun_connector_human/bindings.json,51
+  urirun_connector_human/connector.py,90
+  urirun_connector_human/episode.py,120
+  urirun_connector_human/handlers.py,366
+  urirun_connector_human/store.py,267
+  urirun_connector_human/surface.py,517
+  urirun_connector_human/urirun_bridge.py,220
+D:
+  urirun_connector_human/handlers.py:
+    e: _node_of,_surface_links,_infer_kind,request_task,poll_task,resolve_task,claim_task,cancel_task,satisfy_precondition
+    _node_of(payload;default)
+    _surface_links(node;task_id)
+    _infer_kind(payload)
+    request_task(payload;store;memory)
+    poll_task(payload;store;memory)
+    resolve_task(payload;store;memory)
+    claim_task(payload;store;memory)
+    cancel_task(payload;store;memory)
+    satisfy_precondition(payload;store;memory)
+  urirun_connector_human/surface.py:
+    e: Handler,_qr_png,_print_qr,serve
+    Handler(BaseHTTPRequestHandler): _send(3),_json(2),log_message(0),do_GET(0),do_POST(0)
+    _qr_png(url)
+    _print_qr(url)
+    serve(port;host;node)
+  demo/_shim.py:
+    e: EventBus,_inventory,_robot,_dispatch,dispatch,start_auto_worker,await_resolution,_ensure_satisfied,_advance,rollback,run_flow
+    EventBus: __init__(1),drain(0),step(3),note(1)
+    _inventory(uri;payload)
+    _robot(uri;payload)
+    _dispatch(uri;payload)
+    dispatch(uri;payload)
+    start_auto_worker(store)
+    await_resolution(store;task_id;timeout)
+    _ensure_satisfied(provider;ppayload;bus;store)
+    _advance(result;uri;payload;bus;store)
+    rollback(ledger;bus;store)
+    run_flow(flow;bus;memory;store)
+  urirun_connector_human/store.py:
+    e: TaskStore,_now,_new_id
+    TaskStore: __init__(1),_conn(0),_init(0),create_task(0),get_task(1),list_open(1),claim(2),resolve(1),cancel(2),append_event(0),events_since(2),latest_seq(1),_row_to_task(0)
+    _now()
+    _new_id(prefix)
+  urirun_connector_human/_env.py:
+    e: _load_dotenv,get_port,get_host,get_node,get_lan_ip,get_lan_url
+    _load_dotenv()
+    get_port()
+    get_host()
+    get_node()
+    get_lan_ip()
+    get_lan_url(port)
+  demo/demo.py:
+    e: reset_state,start_surface,run_default,run_fail_last,run_serve,main
+    reset_state()
+    start_surface(port)
+    run_default()
+    run_fail_last()
+    run_serve(port)
+    main(argv)
+  urirun_connector_human/connector.py:
+    e: _bind,resolve_handler,local_dispatch,build_connector
+    _bind(fn)
+    resolve_handler(uri)
+    local_dispatch(uri;payload)
+    build_connector()
+  urirun_connector_human/episode.py:
+    e: TwinMemory,_sha,intent_signature,environment_fingerprint
+    TwinMemory: __init__(1),_load(0),_flush(0),remember_episode(3),known_good_episode(2),remember_proof(3),recall_proof(2),drift(2),forget(1)
+    _sha(text;prefix;length)
+    intent_signature(goal)
+    environment_fingerprint(profile)
+  urirun_connector_human/_envelope.py:
+    e: ok,fail,verification
+    ok()
+    fail(error_type;message;uri)
+    verification(contract;ok_;expected;actual)
+  urirun_connector_human/urirun_bridge.py:
+    e: request_task,poll_task,resolve_task,cancel_task,claim_task,satisfy_precondition,urirun_bindings
+    request_task()
+    poll_task()
+    resolve_task()
+    cancel_task()
+    claim_task()
+    satisfy_precondition()
+    urirun_bindings()
+  local.dev.txt:
+  requirements.txt:
+  pyproject.toml:
+  tree.sh:
+  project.sh:
+  urirun_connector_human/__init__.py:
+  urirun_connector_human/bindings.json:
+  flows/fulfillment_cell.flow.json:

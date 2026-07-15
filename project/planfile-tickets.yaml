@@ -1,0 +1,422 @@
+source: code2llm
+# generated in 0.01s
+schema: code2llm.planfile_tickets.v1
+project_root: /home/tom/github/if-uri/human-connector
+tickets:
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: run_flow'
+  description: 'code2llm reports `God Function: run_flow` in `demo/_shim.py:214`.
+
+
+    Function ''run_flow'' is oversized: CC=12, fan-out=19, mutations=27.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - demo/_shim.py
+  dedupe_key: 'code2llm:smell:god_function:demo/_shim.py:214:God Function: run_flow'
+- signal: code2llm_smell_shotgun_surgery
+  title: 'Address code smell: Shotgun Surgery: task'
+  description: 'code2llm reports `Shotgun Surgery: task` in `urirun_connector_human/handlers.py:284`.
+
+
+    Mutation of variable ''task'' spans 6 functions in /home/tom/github/if-uri/human-connector/urirun_connector_human/handlers.py.
+    Changing this logic requires work in many places.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - shotgun-surgery
+  files:
+  - urirun_connector_human/handlers.py
+  dedupe_key: 'code2llm:smell:shotgun_surgery:urirun_connector_human/handlers.py:284:Shotgun
+    Surgery: task'
+- signal: code2llm_smell_shotgun_surgery
+  title: 'Address code smell: Shotgun Surgery: tid'
+  description: 'code2llm reports `Shotgun Surgery: tid` in `urirun_connector_human/handlers.py:284`.
+
+
+    Mutation of variable ''tid'' spans 6 functions in /home/tom/github/if-uri/human-connector/urirun_connector_human/handlers.py.
+    Changing this logic requires work in many places.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - shotgun-surgery
+  files:
+  - urirun_connector_human/handlers.py
+  dedupe_key: 'code2llm:smell:shotgun_surgery:urirun_connector_human/handlers.py:284:Shotgun
+    Surgery: tid'
+- signal: code2llm_cc
+  title: 'Reduce cyclomatic complexity: urirun_connector_human.handlers.poll_task
+    (CC=17)'
+  description: 'code2llm reports `urirun_connector_human.handlers.poll_task` at `urirun_connector_human/handlers.py:126`
+    with cyclomatic complexity 17 (limit 15).
+
+
+    Extract smaller functions, flatten conditionals, or split strategy branches. Re-run
+    code2llm after the change and keep tests green.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - complexity
+  - refactor
+  files:
+  - urirun_connector_human/handlers.py
+  dedupe_key: code2llm:cc:urirun_connector_human/handlers.py:urirun_connector_human.handlers.poll_task
+- signal: code2llm_cc
+  title: 'Reduce cyclomatic complexity: urirun_connector_human.handlers.resolve_task
+    (CC=22)'
+  description: 'code2llm reports `urirun_connector_human.handlers.resolve_task` at
+    `urirun_connector_human/handlers.py:196` with cyclomatic complexity 22 (limit
+    15).
+
+
+    Extract smaller functions, flatten conditionals, or split strategy branches. Re-run
+    code2llm after the change and keep tests green.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - complexity
+  - refactor
+  files:
+  - urirun_connector_human/handlers.py
+  dedupe_key: code2llm:cc:urirun_connector_human/handlers.py:urirun_connector_human.handlers.resolve_task
+- signal: code2llm_cc
+  title: 'Reduce cyclomatic complexity: urirun_connector_human.surface.Handler.do_GET
+    (CC=18)'
+  description: 'code2llm reports `urirun_connector_human.surface.Handler.do_GET` at
+    `urirun_connector_human/surface.py:387` with cyclomatic complexity 18 (limit 15).
+
+
+    Extract smaller functions, flatten conditionals, or split strategy branches. Re-run
+    code2llm after the change and keep tests green.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - complexity
+  - refactor
+  files:
+  - urirun_connector_human/surface.py
+  dedupe_key: code2llm:cc:urirun_connector_human/surface.py:urirun_connector_human.surface.Handler.do_GET
+- signal: code2llm_smell_data_clump
+  title: 'Address code smell: Data Clump: need_key, self, env_fp'
+  description: 'code2llm reports `Data Clump: need_key, self, env_fp` in `urirun_connector_human/episode.py:95`.
+
+
+    Arguments (need_key, self, env_fp) are used together in multiple functions: urirun_connector_human.episode.TwinMemory.recall_proof,
+    urirun_connector_human.episode.TwinMemory.drift.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - data-clump
+  files:
+  - urirun_connector_human/episode.py
+  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/episode.py:95:Data
+    Clump: need_key, self, env_fp'
+- signal: code2llm_smell_data_clump
+  title: 'Address code smell: Data Clump: need_key, self, env_fp'
+  description: 'code2llm reports `Data Clump: need_key, self, env_fp` in `urirun_connector_human/episode.py:99`.
+
+
+    Arguments (need_key, self, env_fp) are used together in multiple functions: urirun_connector_human.episode.TwinMemory.recall_proof,
+    urirun_connector_human.episode.TwinMemory.drift.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - data-clump
+  files:
+  - urirun_connector_human/episode.py
+  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/episode.py:99:Data
+    Clump: need_key, self, env_fp'
+- signal: code2llm_smell_data_clump
+  title: 'Address code smell: Data Clump: store, memory, payload'
+  description: 'code2llm reports `Data Clump: store, memory, payload` in `urirun_connector_human/handlers.py:64`.
+
+
+    Arguments (store, memory, payload) are used together in multiple functions: urirun_connector_human.handlers.request_task,
+    urirun_connector_human.handlers.poll_task, urirun_connector_human.handlers.resolve_task,
+    urirun_connector_human.handlers.claim_task, urirun_connector_human.handlers.cancel_task,
+    urirun_connector_human.handlers.satisfy_precondition.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - data-clump
+  files:
+  - urirun_connector_human/handlers.py
+  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/handlers.py:64:Data
+    Clump: store, memory, payload'
+- signal: code2llm_smell_data_clump
+  title: 'Address code smell: Data Clump: store, memory, payload'
+  description: 'code2llm reports `Data Clump: store, memory, payload` in `urirun_connector_human/handlers.py:126`.
+
+
+    Arguments (store, memory, payload) are used together in multiple functions: urirun_connector_human.handlers.request_task,
+    urirun_connector_human.handlers.poll_task, urirun_connector_human.handlers.resolve_task,
+    urirun_connector_human.handlers.claim_task, urirun_connector_human.handlers.cancel_task,
+    urirun_connector_human.handlers.satisfy_precondition.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - data-clump
+  files:
+  - urirun_connector_human/handlers.py
+  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/handlers.py:126:Data
+    Clump: store, memory, payload'
+- signal: code2llm_smell_data_clump
+  title: 'Address code smell: Data Clump: store, memory, payload'
+  description: 'code2llm reports `Data Clump: store, memory, payload` in `urirun_connector_human/handlers.py:196`.
+
+
+    Arguments (store, memory, payload) are used together in multiple functions: urirun_connector_human.handlers.request_task,
+    urirun_connector_human.handlers.poll_task, urirun_connector_human.handlers.resolve_task,
+    urirun_connector_human.handlers.claim_task, urirun_connector_human.handlers.cancel_task,
+    urirun_connector_human.handlers.satisfy_precondition.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - data-clump
+  files:
+  - urirun_connector_human/handlers.py
+  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/handlers.py:196:Data
+    Clump: store, memory, payload'
+- signal: code2llm_smell_data_clump
+  title: 'Address code smell: Data Clump: store, memory, payload'
+  description: 'code2llm reports `Data Clump: store, memory, payload` in `urirun_connector_human/handlers.py:253`.
+
+
+    Arguments (store, memory, payload) are used together in multiple functions: urirun_connector_human.handlers.request_task,
+    urirun_connector_human.handlers.poll_task, urirun_connector_human.handlers.resolve_task,
+    urirun_connector_human.handlers.claim_task, urirun_connector_human.handlers.cancel_task,
+    urirun_connector_human.handlers.satisfy_precondition.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - data-clump
+  files:
+  - urirun_connector_human/handlers.py
+  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/handlers.py:253:Data
+    Clump: store, memory, payload'
+- signal: code2llm_smell_data_clump
+  title: 'Address code smell: Data Clump: store, memory, payload'
+  description: 'code2llm reports `Data Clump: store, memory, payload` in `urirun_connector_human/handlers.py:271`.
+
+
+    Arguments (store, memory, payload) are used together in multiple functions: urirun_connector_human.handlers.request_task,
+    urirun_connector_human.handlers.poll_task, urirun_connector_human.handlers.resolve_task,
+    urirun_connector_human.handlers.claim_task, urirun_connector_human.handlers.cancel_task,
+    urirun_connector_human.handlers.satisfy_precondition.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - data-clump
+  files:
+  - urirun_connector_human/handlers.py
+  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/handlers.py:271:Data
+    Clump: store, memory, payload'
+- signal: code2llm_smell_data_clump
+  title: 'Address code smell: Data Clump: store, memory, payload'
+  description: 'code2llm reports `Data Clump: store, memory, payload` in `urirun_connector_human/handlers.py:284`.
+
+
+    Arguments (store, memory, payload) are used together in multiple functions: urirun_connector_human.handlers.request_task,
+    urirun_connector_human.handlers.poll_task, urirun_connector_human.handlers.resolve_task,
+    urirun_connector_human.handlers.claim_task, urirun_connector_human.handlers.cancel_task,
+    urirun_connector_human.handlers.satisfy_precondition.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - data-clump
+  files:
+  - urirun_connector_human/handlers.py
+  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/handlers.py:284:Data
+    Clump: store, memory, payload'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: _advance'
+  description: 'code2llm reports `God Function: _advance` in `demo/_shim.py:167`.
+
+
+    Function ''_advance'' is oversized: CC=10, fan-out=10, mutations=9.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - demo/_shim.py
+  dedupe_key: 'code2llm:smell:god_function:demo/_shim.py:167:God Function: _advance'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: _load_dotenv'
+  description: 'code2llm reports `God Function: _load_dotenv` in `urirun_connector_human/_env.py:13`.
+
+
+    Function ''_load_dotenv'' is oversized: CC=9, fan-out=12, mutations=11.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - urirun_connector_human/_env.py
+  dedupe_key: 'code2llm:smell:god_function:urirun_connector_human/_env.py:13:God Function:
+    _load_dotenv'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: do_POST'
+  description: 'code2llm reports `God Function: do_POST` in `urirun_connector_human/surface.py:457`.
+
+
+    Function ''do_POST'' is oversized: CC=12, fan-out=16, mutations=0.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - urirun_connector_human/surface.py
+  dedupe_key: 'code2llm:smell:god_function:urirun_connector_human/surface.py:457:God
+    Function: do_POST'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: request_task'
+  description: 'code2llm reports `God Function: request_task` in `urirun_connector_human/handlers.py:64`.
+
+
+    Function ''request_task'' is oversized: CC=5, fan-out=9, mutations=9.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - urirun_connector_human/handlers.py
+  dedupe_key: 'code2llm:smell:god_function:urirun_connector_human/handlers.py:64:God
+    Function: request_task'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: rollback'
+  description: 'code2llm reports `God Function: rollback` in `demo/_shim.py:202`.
+
+
+    Function ''rollback'' is oversized: CC=4, fan-out=8, mutations=7.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - demo/_shim.py
+  dedupe_key: 'code2llm:smell:god_function:demo/_shim.py:202:God Function: rollback'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: satisfy_precondition'
+  description: 'code2llm reports `God Function: satisfy_precondition` in `urirun_connector_human/handlers.py:284`.
+
+
+    Function ''satisfy_precondition'' is oversized: CC=14, fan-out=13, mutations=12.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - urirun_connector_human/handlers.py
+  dedupe_key: 'code2llm:smell:god_function:urirun_connector_human/handlers.py:284:God
+    Function: satisfy_precondition'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: start_auto_worker'
+  description: 'code2llm reports `God Function: start_auto_worker` in `demo/_shim.py:121`.
+
+
+    Function ''start_auto_worker'' is oversized: CC=2, fan-out=11, mutations=2.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - demo/_shim.py
+  dedupe_key: 'code2llm:smell:god_function:demo/_shim.py:121:God Function: start_auto_worker'
+applied: []
+skipped: []

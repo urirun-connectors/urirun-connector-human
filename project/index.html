@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<!-- generated in 0.00s -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>code2llm Analysis Results</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/yaml.min.js"></script>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --border: #475569;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --success: #22c55e;
+            --warning: #eab308;
+            --error: #ef4444;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #f8fafc;
+                --surface: #ffffff;
+                --surface-hover: #f1f5f9;
+                --border: #e2e8f0;
+                --text: #1e293b;
+                --text-muted: #64748b;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header h1 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .search {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .search input {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.375rem;
+            color: var(--text);
+            font-size: 0.875rem;
+            outline: none;
+        }
+
+        .search input:focus {
+            border-color: var(--accent);
+        }
+
+        .search input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .file-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+
+        .file-group {
+            margin-bottom: 1rem;
+        }
+
+        .file-group-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            padding: 0.5rem 0.75rem;
+            font-weight: 600;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.625rem 0.75rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            margin-bottom: 0.125rem;
+        }
+
+        .file-item:hover {
+            background: var(--surface-hover);
+        }
+
+        .file-item.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .file-item.active .file-meta {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .file-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .file-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-size {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* Content */
+        .content {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .content-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .content-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .content-title h2 {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .content-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.5rem 1rem;
+            background: var(--surface-hover);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--border);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .content-body {
+            flex: 1;
+            overflow: auto;
+            padding: 1.5rem;
+        }
+
+        /* Welcome */
+        .welcome {
+            max-width: 800px;
+        }
+
+        .welcome h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .welcome p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Content Display */
+        pre {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        code {
+            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+        }
+
+        .markdown-content {
+            line-height: 1.7;
+        }
+
+        .markdown-content h1,
+        .markdown-content h2,
+        .markdown-content h3 {
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .markdown-content h1 {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .markdown-content p {
+            margin-bottom: 1rem;
+        }
+
+        .markdown-content code {
+            background: var(--surface);
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-size: 0.875em;
+        }
+
+        .markdown-content pre code {
+            background: transparent;
+            padding: 0;
+        }
+
+        .markdown-content ul,
+        .markdown-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .markdown-content li {
+            margin-bottom: 0.25rem;
+        }
+
+        .markdown-content blockquote {
+            border-left: 4px solid var(--accent);
+            padding-left: 1rem;
+            margin-left: 0;
+            color: var(--text-muted);
+        }
+
+        .markdown-content table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .markdown-content th,
+        .markdown-content td {
+            border: 1px solid var(--border);
+            padding: 0.5rem;
+            text-align: left;
+        }
+
+        .markdown-content th {
+            background: var(--surface);
+        }
+
+        .markdown-content img {
+            max-width: 100%;
+            border-radius: 0.5rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        /* Mermaid */
+        .mermaid-content {
+            background: var(--surface);
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+
+        .mermaid-content pre {
+            background: transparent;
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Image Preview */
+        .image-preview {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            background: var(--surface);
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .sidebar.open {
+                display: flex;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 100;
+            }
+
+            .file-size {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="header">
+                <h1>🔍 code2llm</h1>
+                <p>Analysis Results Browser</p>
+            </div>
+            <div class="search">
+                <input type="text" id="search" placeholder="Search files..." oninput="filterFiles(this.value)">
+            </div>
+            <div class="file-list" id="fileList">
+                <!-- Files will be rendered here -->
+            </div>
+        </aside>
+
+        <main class="content">
+            <div class="content-header">
+                <div class="content-title">
+                    <span id="contentIcon">📁</span>
+                    <h2 id="contentTitle">Welcome</h2>
+                </div>
+                <div class="content-actions" id="contentActions">
+                    <!-- Actions will be rendered here -->
+                </div>
+            </div>
+            <div class="content-body" id="contentBody">
+                <div class="welcome">
+                    <h2>Analysis Results</h2>
+                    <p>Select a file from the sidebar to view its contents. This interface works on GitHub Pages without any server required.</p>  # noqa: E501
+                    <div class="stats-grid" id="statsGrid">
+                        <!-- Stats will be rendered here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Initialize mermaid
+        mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+
+        const files = [{"name": "calls.png", "rel_path": "calls.png", "path": "calls.png", "size": "302.8KB", "icon": "🖼️", "type": "image", "type_name": "Image", "content": "[Binary file]", "is_subdir": false}, {"name": "compact_flow.png", "rel_path": "compact_flow.png", "path": "compact_flow.png", "size": "29.4KB", "icon": "🖼️", "type": "image", "type_name": "Image", "content": "[Binary file]", "is_subdir": false}, {"name": "flow.png", "rel_path": "flow.png", "path": "flow.png", "size": "19.8KB", "icon": "🖼️", "type": "image", "type_name": "Image", "content": "[Binary file]", "is_subdir": false}, {"name": "README.md", "rel_path": "README.md", "path": "README.md", "size": "9.4KB", "icon": "📝", "type": "markdown", "type_name": "Markdown", "content": "# code2llm - Generated Analysis Files\n<!-- generated in 0.00s -->\n\nThis directory contains the complete analysis of your project generated by `code2llm`. Each file serves a specific purpose for understanding, refactoring, and documenting your codebase.  # noqa: E501\n\n## 📁 Generated Files Overview\n\nWhen you run `code2llm ./ -f all`, the following files are created:\n\n### 🎯 Core Analysis Files\n\n| File | Format | Purpose | Key Insights |\n|------|--------|---------|--------------|\n| `evolution.toon.yaml` | **YAML** | **📋 Refactoring queue** - Prioritized improvements | 0 refactoring actions needed |\n| `map.toon.yaml` | **YAML** | **🗺️ Structural map + project header** - Modules, imports, exports, signatures, stats, alerts, hotspots, trend | Project architecture overview |\n\n### 🤖 LLM-Ready Documentation\n\n| File | Format | Purpose | Use Case |\n|------|--------|---------|----------|\n| `prompt.txt` | **Text** | **📝 Ready-to-send prompt** - Lists all files with instructions | Attach to LLM conversation as context guide |\n| `context.md` | **Markdown** | **📖 LLM narrative** - Architecture summary | Paste into ChatGPT/Claude for code analysis |\n\n### 📊 Visualizations\n\n| File | Format | Purpose | Description |\n|------|--------|---------|-------------|\n| `flow.mmd` | **Mermaid** | **🔄 Control flow diagram** | Function call paths with complexity styling |\n| `calls.mmd` | **Mermaid** | **📞 Call graph** | Function dependencies (edges only) |\n| `compact_flow.mmd` | **Mermaid** | **📦 Module overview** | Aggregated module-level view |\n\n## 🚀 Quick Start Commands\n\n### Basic Analysis\n```bash\n# Quick health check (TOON format only)\ncode2llm ./ -f toon\n\n# Generate all formats (what created these files)\ncode2llm ./ -f all\n\n# LLM-ready context only\ncode2llm ./ -f context\n```\n\n### Performance Options\n```bash\n# Fast analysis for large projects\ncode2llm ./ -f toon --strategy quick\n\n# Memory-limited analysis\ncode2llm ./ -f all --max-memory 500\n\n# Skip PNG generation (faster)\ncode2llm ./ -f all --no-png\n```\n\n### Refactoring Focus\n```bash\n# Get refactoring recommendations\ncode2llm ./ -f evolution\n\n# Focus on specific code smells\ncode2llm ./ -f toon --refactor --smell god_function\n\n# Data flow analysis\ncode2llm ./ -f flow --data-flow\n```\n\n## 📖 Understanding Each File\n\n### `analysis.toon` - Health Diagnostics\n**Purpose**: Quick overview of code health issues\n**Key sections**:\n- **HEALTH**: Critical issues (🔴) and warnings (🟡)\n- **REFACTOR**: Prioritized refactoring actions\n- **COUPLING**: Module dependencies and potential cycles\n- **LAYERS**: Package complexity metrics\n- **FUNCTIONS**: High-complexity functions (CC ≥ 10)\n- **CLASSES**: Complex classes needing attention\n\n**Example usage**:\n```bash\n# View health issues\ncat analysis.toon | head -30\n\n# Check refactoring priorities\ngrep \"REFACTOR\" analysis.toon\n```\n\n### `evolution.toon.yaml` - Refactoring Queue\n**Purpose**: Step-by-step refactoring plan\n**Key sections**:\n- **NEXT**: Immediate actions to take\n- **RISKS**: Potential breaking changes\n- **METRICS-TARGET**: Success criteria\n\n**Example usage**:\n```bash\n# Get refactoring plan\ncat evolution.toon.yaml\n\n# Track progress\ngrep \"NEXT\" evolution.toon.yaml\n```\n\n### `flow.toon` - Legacy Data Flow Analysis\n**Purpose**: Understand data movement through the system (legacy / explicit opt-in)\n**Key sections**:\n- **PIPELINES**: Data processing chains\n- **CONTRACTS**: Function input/output contracts\n- **SIDE_EFFECTS**: Functions with external impacts\n\n**Example usage**:\n```bash\n# Find data pipelines\ngrep \"PIPELINES\" flow.toon\n\n# Identify side effects\ngrep \"SIDE_EFFECTS\" flow.toon\n```\n\n### `map.toon.yaml` - Structural Map + Project Header\n**Purpose**: High-level architecture overview plus compact project header\n**Key sections**:\n- **MODULES**: All modules with basic stats\n- **IMPORTS**: Dependency relationships\n- **EXPORTS**: Public API surface and signatures\n- **HEADER**: Stats, alerts, hotspots, evolution trend\n\n**Example usage**:\n```bash\n# See project structure\ncat map.toon.yaml | head -50\n\n# Find public APIs\ngrep \"SIGNATURES\" map.toon.yaml\n```\n\n### `project.toon.yaml` - Compact Analysis View\n**Purpose**: Compact module view generated from project.yaml data\n**Status**: Legacy view generated on demand from unified project.yaml\n\n**Example usage**:\n```bash\n# View compact project structure\ncat project.toon.yaml | head -30\n\n# Find largest files\ngrep -E \"^  .*[0-9]{3,}$\" project.toon.yaml | sort -t',' -k2 -n -r | head -10\n```\n\n### `prompt.txt` - Ready-to-Send LLM Prompt\n**Purpose**: Pre-formatted prompt listing all generated files for LLM conversation\n**Generation**: Written when `code2llm` runs with a source path and requests `-f all` (including `--no-chunk`) or `code2logic`  # noqa: E501\n**Contents**:\n- **Files section**: Lists all existing generated files with descriptions, including `project.toon.yaml` when generated by `-f all`  # noqa: E501\n- **Source files section**: Highlights important source files such as `cli_exports/orchestrator.py`\n- **Missing section**: Shows which files weren't generated (if any)\n- **Task section**: Refactoring brief with concrete execution instructions, not just analysis\n- **Priority Order section**: State-dependent refactoring priorities, starting with blockers and then architecture cleanup  # noqa: E501\n- **Requirements section**: Guidelines for suggested changes\n\n**Example usage**:\n```bash\n# View the prompt\ncat prompt.txt\n\n# Copy to clipboard and paste into ChatGPT/Claude\ncat prompt.txt | pbcopy  # macOS\ncat prompt.txt | xclip -sel clip  # Linux\n```\n\n### `context.md` - LLM Narrative\n**Purpose**: Ready-to-paste context for AI assistants\n**Key sections**:\n- **Overview**: Project statistics\n- **Architecture**: Module breakdown\n- **Entry Points**: Public interfaces\n- **Patterns**: Design patterns detected\n\n**Example usage**:\n```bash\n# Copy to clipboard for LLM\ncat context.md | pbcopy  # macOS\ncat context.md | xclip -sel clip  # Linux\n\n# Use with Claude/ChatGPT for code analysis\n```\n\n### Visualization Files (`*.mmd`, `*.png`)\n**Purpose**: Visual understanding of code structure\n**Files**:\n- `flow.mmd` - Detailed control flow with complexity colors\n- `calls.mmd` - Simple call graph\n- `compact_flow.mmd` - High-level module view\n- `*.png` - Pre-rendered images\n\n**Example usage**:\n```bash\n# View diagrams\nopen flow.png  # macOS\nxdg-open flow.png  # Linux\n\n# Edit in Mermaid Live Editor\n# Copy content of .mmd files to https://mermaid.live\n```\n\n## 🔍 Common Analysis Patterns\n\n### 1. Code Health Assessment\n```bash\n# Quick health check\ncode2llm ./ -f toon\ncat analysis.toon | grep -E \"(HEALTH|REFACTOR)\"\n```\n\n### 2. Refactoring Planning\n```bash\n# Get refactoring queue\ncode2llm ./ -f evolution\ncat evolution.toon.yaml\n\n# Focus on specific issues\ncode2llm ./ -f toon --refactor --smell god_function\n```\n\n### 3. LLM Assistance\n```bash\n# Generate context for AI\ncode2llm ./ -f context\ncat context.md\n\n# Use with Claude: \"Based on this context, help me refactor the god modules\"\n```\n\n### 4. Team Documentation\n```bash\n# Generate all docs for team\ncode2llm ./ -f all -o ./docs/\n\n# Create visual diagrams\nopen docs/flow.png\n```\n\n## 📊 Interpreting Metrics\n\n### Complexity Metrics (CC)\n- **🔴 Critical (≥5.0)**: Immediate refactoring needed\n- **🟠 High (3.0-4.9)**: Consider refactoring\n- **🟡 Medium (1.5-2.9)**: Monitor complexity\n- **🟢 Low (0.1-1.4)**: Acceptable\n- **⚪ Basic (0.0)**: Simple functions\n\n### Module Health\n- **GOD Module**: Too large (>500 lines, >20 methods)\n- **HUB**: High fan-out (calls many modules)\n- **FAN-IN**: High incoming dependencies\n- **CYCLES**: Circular dependencies\n\n### Data Flow Indicators\n- **PIPELINE**: Sequential data processing\n- **CONTRACT**: Clear input/output specification\n- **SIDE_EFFECT**: External state modification\n\n## 🛠️ Integration Examples\n\n### CI/CD Pipeline\n```bash\n#!/bin/bash\n# Analyze code quality in CI\ncode2llm ./ -f toon -o ./analysis\nif grep -q \"🔴 GOD\" ./analysis/analysis.toon; then\n    echo \"❌ God modules detected\"\n    exit 1\nfi\n```\n\n### Pre-commit Hook\n```bash\n#!/bin/sh\n# .git/hooks/pre-commit\ncode2llm ./ -f toon -o ./temp_analysis\nif grep -q \"🔴\" ./temp_analysis/analysis.toon; then\n    echo \"⚠️  Critical issues found. Review before committing.\"\nfi\nrm -rf ./temp_analysis\n```\n\n### Documentation Generation\n```bash\n# Generate docs for README\ncode2llm ./ -f context -o ./docs/\necho \"## Architecture\" >> README.md\ncat docs/context.md >> README.md\n```\n\n## 📚 Next Steps\n\n1. **Review `analysis.toon`** - Identify critical issues\n2. **Check `evolution.toon.yaml`** - Plan refactoring priorities\n3. **Use `context.md`** - Get LLM assistance for complex changes\n4. **Reference visualizations** - Understand system architecture\n5. **Track progress** - Re-run analysis after changes\n\n## 🔧 Advanced Usage\n\n### Custom Analysis\n```bash\n# Deep analysis with all insights\ncode2llm ./ -m hybrid -f all --max-depth 15 -v\n\n# Performance-optimized\ncode2llm ./ -m static -f toon --strategy quick\n\n# Refactoring-focused\ncode2llm ./ -f toon,evolution --refactor\n```\n\n### Output Customization\n```bash\n# Separate output directories\ncode2llm ./ -f all -o ./analysis-$(date +%Y%m%d)\n\n# Split YAML into multiple files\ncode2llm ./ -f yaml --split-output\n\n# Separate orphaned functions\ncode2llm ./ -f yaml --separate-orphans\n```\n\n---\n\n**Generated by**: `code2llm ./ -f all --readme`  \n**Analysis Date**: 2026-07-14  \n**Total Functions**: 84  \n**Total Classes**: 4  \n**Modules**: 18  \n\nFor more information about code2llm, visit: https://github.com/tom-sapletta/code2llm\n", "is_subdir": false}, {"name": "context.md", "rel_path": "context.md", "path": "context.md", "size": "14.0KB", "icon": "📝", "type": "markdown", "type_name": "Markdown", "content": "# System Architecture Analysis\n<!-- generated in 0.00s -->\n\n## Overview\n\n- **Project**: /home/tom/github/if-uri/human-connector\n- **Primary Language**: python\n- **Languages**: python: 11, txt: 2, shell: 2, json: 2, toml: 1\n- **Analysis Mode**: static\n- **Total Functions**: 84\n- **Total Classes**: 4\n- **Modules**: 18\n- **Entry Points**: 52\n\n## Architecture by Module\n\n### urirun_connector_human.store\n- **Functions**: 15\n- **Classes**: 1\n- **File**: `store.py`\n\n### demo._shim\n- **Functions**: 14\n- **Classes**: 1\n- **File**: `_shim.py`\n\n### urirun_connector_human.episode\n- **Functions**: 12\n- **Classes**: 1\n- **File**: `episode.py`\n\n### urirun_connector_human.handlers\n- **Functions**: 9\n- **File**: `handlers.py`\n\n### urirun_connector_human.surface\n- **Functions**: 8\n- **Classes**: 1\n- **File**: `surface.py`\n\n### urirun_connector_human.urirun_bridge\n- **Functions**: 7\n- **File**: `urirun_bridge.py`\n\n### demo.demo\n- **Functions**: 6\n- **File**: `demo.py`\n\n### urirun_connector_human._env\n- **Functions**: 6\n- **File**: `_env.py`\n\n### urirun_connector_human.connector\n- **Functions**: 4\n- **File**: `connector.py`\n\n### urirun_connector_human._envelope\n- **Functions**: 3\n- **File**: `_envelope.py`\n\n## Key Entry Points\n\nMain execution flows into the system:\n\n### urirun_connector_human.surface.Handler.do_GET\n- **Calls**: urlparse, parse_qs, u.path.startswith, self._send, q.get, PAGE.encode, self._json, STORE.list_open\n\n### demo._shim.run_flow\n- **Calls**: print, memory.known_good_episode, print, memory.remember_episode, print, urirun_connector_human.episode.intent_signature, urirun_connector_human.episode.environment_fingerprint, dict\n\n### urirun_connector_human.handlers.satisfy_precondition\n> Acquire a per-environment human grant.\n\nHonest reuse rule:\n  - env fingerprint matches known-good  → SATISFIED, recalled (human skipped)\n  - pending g\n- **Calls**: urirun_connector_human.handlers._node_of, urirun_connector_human.episode.environment_fingerprint, memory.drift, payload.get, urirun_connector_human._envelope.ok, payload.get, need.get, payload.get\n\n### urirun_connector_human.handlers.poll_task\n> Read a task's current state. Terminal states carry the proof + inverse.\n- **Calls**: store.get_task, urirun_connector_human._envelope.fail, payload.get, payload.get, urirun_connector_human._envelope.fail, urirun_connector_human._envelope.fail, task.get, urirun_connector_human._envelope.ok\n\n### urirun_connector_human.handlers.resolve_task\n> A person submits the outcome of a task.\n- **Calls**: store.get_task, payload.get, payload.get, task.get, task.get, payload.get, payload.get, store.resolve\n\n### urirun_connector_human.surface.Handler.do_POST\n- **Calls**: urlparse, int, self._json, self.headers.get, self.rfile.read, json.loads, payload.pop, handlers.resolve_task\n\n### urirun_connector_human.handlers.request_task\n> Post a unit of human work and return immediately as *pending*.\n\nSupports three interaction modes via the task kind:\n  - action/safety/judgement/grant \n- **Calls**: urirun_connector_human.handlers._node_of, payload.get, urirun_connector_human.handlers._infer_kind, payload.get, payload.get, payload.get, payload.get, store.create_task\n\n### urirun_connector_human._env._load_dotenv\n- **Calls**: candidate.exists, Path.cwd, None.splitlines, line.strip, line.partition, key.strip, None.strip, None.resolve\n\n### urirun_connector_human.surface.serve\n- **Calls**: ThreadingHTTPServer, urirun_connector_human._env.get_lan_url, print, print, print, print, print, urirun_connector_human.surface._print_qr\n\n### demo._shim.EventBus.step\n- **Calls**: self.drain, SCHEME_ICON.get, result.get, print, result.get, uri.split, result.get, result.get\n\n### urirun_connector_human.store.TaskStore.create_task\n- **Calls**: urirun_connector_human.store._new_id, urirun_connector_human.store._now, self.append_event, self.get_task, isinstance, json.dumps, self._conn, c.execute\n\n### demo._shim.start_auto_worker\n- **Calls**: threading.Thread, th.start, threading.Event, stop.is_set, store.list_open, stop.wait, time.sleep, store.resolve\n\n### demo.demo.main\n- **Calls**: argparse.ArgumentParser, ap.add_argument, ap.add_argument, ap.add_argument, ap.parse_args, demo.demo.run_serve, demo.demo.run_fail_last, demo.demo.run_default\n\n### urirun_connector_human.handlers.claim_task\n> Reserve a task for a specific worker (prevents double-take in multi-worker queues).\n- **Calls**: payload.get, store.claim, urirun_connector_human._envelope.ok, payload.get, payload.get, urirun_connector_human._envelope.fail, urirun_connector_human._envelope.fail, urirun_connector_human._envelope.fail\n\n### urirun_connector_human.surface.Handler._send\n- **Calls**: self.send_response, self.send_header, self.send_header, self.send_header, self.end_headers, self.wfile.write, str, len\n\n### urirun_connector_human.handlers.cancel_task\n- **Calls**: store.cancel, urirun_connector_human._envelope.ok, payload.get, payload.get, urirun_connector_human._envelope.fail, urirun_connector_human._envelope.fail, payload.get\n\n### urirun_connector_human.store.TaskStore.list_open\n- **Calls**: list, args.append, self._conn, None.fetchall, self._row_to_task, c.execute\n\n### urirun_connector_human.store.TaskStore.resolve\n- **Calls**: self.get_task, self._conn, c.execute, self.append_event, json.dumps, urirun_connector_human.store._now\n\n### urirun_connector_human.store.TaskStore._row_to_task\n- **Calls**: row.keys, json.loads, json.loads, json.loads, json.loads, json.loads\n\n### demo._shim.EventBus.drain\n- **Calls**: self.store.events_since, print, d.get, d.get, d.get\n\n### urirun_connector_human.store.TaskStore.claim\n- **Calls**: self.get_task, self._conn, c.execute, self.append_event, urirun_connector_human.store._now\n\n### urirun_connector_human.store.TaskStore.cancel\n- **Calls**: self.get_task, self._conn, c.execute, self.append_event, urirun_connector_human.store._now\n\n### urirun_connector_human.store.TaskStore.events_since\n- **Calls**: args.append, self._conn, None.fetchall, json.loads, c.execute\n\n### urirun_connector_human.connector.build_connector\n> Return a `urirun.Connector` if urirun is importable, else None.\n\nNOTE: the exact decorator names on `Connector` (`.command` / `.handler`) may\ndiffer a\n- **Calls**: Connector, ROUTES.items, getattr, getattr, register\n\n### urirun_connector_human.store.TaskStore._init\n- **Calls**: self._conn, c.execute, c.execute, c.execute\n\n### urirun_connector_human.store.TaskStore.get_task\n- **Calls**: self._conn, None.fetchone, self._row_to_task, c.execute\n\n### urirun_connector_human.store.TaskStore.append_event\n- **Calls**: self._conn, c.execute, urirun_connector_human.store._now, json.dumps\n\n### urirun_connector_human.store.TaskStore.latest_seq\n- **Calls**: args.append, self._conn, None.fetchone, c.execute\n\n### urirun_connector_human.store.TaskStore.__init__\n- **Calls**: Path, self.path.parent.mkdir, self._init\n\n### urirun_connector_human.surface.Handler._json\n- **Calls**: self._send, None.encode, json.dumps\n\n## Process Flows\n\nKey execution flows identified:\n\n### Flow 1: do_GET\n```\ndo_GET [urirun_connector_human.surface.Handler]\n```\n\n### Flow 2: run_flow\n```\nrun_flow [demo._shim]\n```\n\n### Flow 3: satisfy_precondition\n```\nsatisfy_precondition [urirun_connector_human.handlers]\n  └─> _node_of\n  └─ →> environment_fingerprint\n      └─> _sha\n  └─ →> ok\n```\n\n### Flow 4: poll_task\n```\npoll_task [urirun_connector_human.handlers]\n  └─ →> fail\n  └─ →> fail\n```\n\n### Flow 5: resolve_task\n```\nresolve_task [urirun_connector_human.handlers]\n```\n\n### Flow 6: do_POST\n```\ndo_POST [urirun_connector_human.surface.Handler]\n```\n\n### Flow 7: request_task\n```\nrequest_task [urirun_connector_human.handlers]\n  └─> _node_of\n  └─> _infer_kind\n```\n\n### Flow 8: _load_dotenv\n```\n_load_dotenv [urirun_connector_human._env]\n```\n\n### Flow 9: serve\n```\nserve [urirun_connector_human.surface]\n  └─ →> get_lan_url\n      └─> get_port\n      └─> get_lan_ip\n```\n\n### Flow 10: step\n```\nstep [demo._shim.EventBus]\n```\n\n## Key Classes\n\n### urirun_connector_human.store.TaskStore\n- **Methods**: 13\n- **Key Methods**: urirun_connector_human.store.TaskStore.__init__, urirun_connector_human.store.TaskStore._conn, urirun_connector_human.store.TaskStore._init, urirun_connector_human.store.TaskStore.create_task, urirun_connector_human.store.TaskStore.get_task, urirun_connector_human.store.TaskStore.list_open, urirun_connector_human.store.TaskStore.claim, urirun_connector_human.store.TaskStore.resolve, urirun_connector_human.store.TaskStore.cancel, urirun_connector_human.store.TaskStore.append_event\n\n### urirun_connector_human.episode.TwinMemory\n- **Methods**: 9\n- **Key Methods**: urirun_connector_human.episode.TwinMemory.__init__, urirun_connector_human.episode.TwinMemory._load, urirun_connector_human.episode.TwinMemory._flush, urirun_connector_human.episode.TwinMemory.remember_episode, urirun_connector_human.episode.TwinMemory.known_good_episode, urirun_connector_human.episode.TwinMemory.remember_proof, urirun_connector_human.episode.TwinMemory.recall_proof, urirun_connector_human.episode.TwinMemory.drift, urirun_connector_human.episode.TwinMemory.forget\n\n### urirun_connector_human.surface.Handler\n- **Methods**: 5\n- **Key Methods**: urirun_connector_human.surface.Handler._send, urirun_connector_human.surface.Handler._json, urirun_connector_human.surface.Handler.log_message, urirun_connector_human.surface.Handler.do_GET, urirun_connector_human.surface.Handler.do_POST\n- **Inherits**: BaseHTTPRequestHandler\n\n### demo._shim.EventBus\n- **Methods**: 4\n- **Key Methods**: demo._shim.EventBus.__init__, demo._shim.EventBus.drain, demo._shim.EventBus.step, demo._shim.EventBus.note\n\n## Data Transformation Functions\n\nKey functions that process and transform data:\n\n## Behavioral Patterns\n\n### state_machine_TaskStore\n- **Type**: state_machine\n- **Confidence**: 0.70\n- **Functions**: urirun_connector_human.store.TaskStore.__init__, urirun_connector_human.store.TaskStore._conn, urirun_connector_human.store.TaskStore._init, urirun_connector_human.store.TaskStore.create_task, urirun_connector_human.store.TaskStore.get_task\n\n### state_machine_Handler\n- **Type**: state_machine\n- **Confidence**: 0.70\n- **Functions**: urirun_connector_human.surface.Handler._send, urirun_connector_human.surface.Handler._json, urirun_connector_human.surface.Handler.log_message, urirun_connector_human.surface.Handler.do_GET, urirun_connector_human.surface.Handler.do_POST\n\n### state_machine_TwinMemory\n- **Type**: state_machine\n- **Confidence**: 0.70\n- **Functions**: urirun_connector_human.episode.TwinMemory.__init__, urirun_connector_human.episode.TwinMemory._load, urirun_connector_human.episode.TwinMemory._flush, urirun_connector_human.episode.TwinMemory.remember_episode, urirun_connector_human.episode.TwinMemory.known_good_episode\n\n## Public API Surface\n\nFunctions exposed as public API (no underscore prefix):\n\n- `urirun_connector_human.surface.Handler.do_GET` - 41 calls\n- `demo._shim.run_flow` - 30 calls\n- `urirun_connector_human.handlers.satisfy_precondition` - 24 calls\n- `urirun_connector_human.handlers.poll_task` - 23 calls\n- `urirun_connector_human.handlers.resolve_task` - 23 calls\n- `urirun_connector_human.surface.Handler.do_POST` - 20 calls\n- `urirun_connector_human.handlers.request_task` - 17 calls\n- `demo.demo.run_default` - 15 calls\n- `urirun_connector_human.surface.serve` - 14 calls\n- `demo._shim.EventBus.step` - 12 calls\n- `demo.demo.run_fail_last` - 12 calls\n- `urirun_connector_human.store.TaskStore.create_task` - 12 calls\n- `demo._shim.start_auto_worker` - 11 calls\n- `demo.demo.run_serve` - 10 calls\n- `demo._shim.rollback` - 9 calls\n- `demo.demo.main` - 9 calls\n- `urirun_connector_human.handlers.claim_task` - 9 calls\n- `urirun_connector_human.handlers.cancel_task` - 7 calls\n- `urirun_connector_human.store.TaskStore.list_open` - 6 calls\n- `urirun_connector_human.store.TaskStore.resolve` - 6 calls\n- `demo._shim.dispatch` - 5 calls\n- `demo._shim.EventBus.drain` - 5 calls\n- `urirun_connector_human.store.TaskStore.claim` - 5 calls\n- `urirun_connector_human.store.TaskStore.cancel` - 5 calls\n- `urirun_connector_human.store.TaskStore.events_since` - 5 calls\n- `urirun_connector_human.connector.build_connector` - 5 calls\n- `urirun_connector_human._env.get_lan_ip` - 5 calls\n- `demo._shim.await_resolution` - 4 calls\n- `urirun_connector_human.store.TaskStore.get_task` - 4 calls\n- `urirun_connector_human.store.TaskStore.append_event` - 4 calls\n- `urirun_connector_human.store.TaskStore.latest_seq` - 4 calls\n- `urirun_connector_human.episode.intent_signature` - 4 calls\n- `demo.demo.reset_state` - 3 calls\n- `demo.demo.start_surface` - 3 calls\n- `urirun_connector_human.episode.environment_fingerprint` - 3 calls\n- `urirun_connector_human.episode.TwinMemory.forget` - 3 calls\n- `demo._shim.EventBus.note` - 2 calls\n- `urirun_connector_human._envelope.verification` - 2 calls\n- `urirun_connector_human.connector.resolve_handler` - 2 calls\n- `urirun_connector_human.connector.local_dispatch` - 2 calls\n\n## System Interactions\n\nHow components interact:\n\n```mermaid\ngraph TD\n    do_GET --> urlparse\n    do_GET --> parse_qs\n    do_GET --> startswith\n    do_GET --> _send\n    do_GET --> get\n    run_flow --> print\n    run_flow --> known_good_episode\n    run_flow --> remember_episode\n    satisfy_precondition --> _node_of\n    satisfy_precondition --> environment_fingerpr\n    satisfy_precondition --> drift\n    satisfy_precondition --> get\n    satisfy_precondition --> ok\n    poll_task --> get_task\n    poll_task --> fail\n    poll_task --> get\n    resolve_task --> get_task\n    resolve_task --> get\n    do_POST --> urlparse\n    do_POST --> int\n    do_POST --> _json\n    do_POST --> get\n    do_POST --> read\n    request_task --> _node_of\n    request_task --> get\n    request_task --> _infer_kind\n    _load_dotenv --> exists\n    _load_dotenv --> cwd\n    _load_dotenv --> splitlines\n    _load_dotenv --> strip\n```\n\n## Reverse Engineering Guidelines\n\n1. **Entry Points**: Start analysis from the entry points listed above\n2. **Core Logic**: Focus on classes with many methods\n3. **Data Flow**: Follow data transformation functions\n4. **Process Flows**: Use the flow diagrams for execution paths\n5. **API Surface**: Public API functions reveal the interface\n\n## Context for LLM\n\nMaintain the identified architectural patterns and public API surface when suggesting changes.", "is_subdir": false}, {"name": "calls.mmd", "rel_path": "calls.mmd", "path": "calls.mmd", "size": "6.9KB", "icon": "📈", "type": "mermaid", "type_name": "Mermaid", "content": "flowchart LR\n%% generated in 0.00s\n    subgraph demo___shim\n        demo___shim__dispatch[&quot;dispatch&quot;]\n        demo___shim___dispatch[&quot;_dispatch&quot;]\n        demo___shim__run_flow[&quot;run_flow&quot;]\n        demo___shim___robot[&quot;_robot&quot;]\n        demo___shim___inventory[&quot;_inventory&quot;]\n        demo___shim__await_resolution[&quot;await_resolution&quot;]\n        demo___shim___advance[&quot;_advance&quot;]\n        demo___shim___ensure_satisfied[&quot;_ensure_satisfied&quot;]\n        demo___shim__rollback[&quot;rollback&quot;]\n    end\n    subgraph demo__demo\n        demo__demo__run_fail_last[&quot;run_fail_last&quot;]\n        demo__demo__reset_state[&quot;reset_state&quot;]\n        demo__demo__run_serve[&quot;run_serve&quot;]\n        demo__demo__run_default[&quot;run_default&quot;]\n        demo__demo__start_surface[&quot;start_surface&quot;]\n        demo__demo__main[&quot;main&quot;]\n    end\n    subgraph urirun_connector_human___env\n        urirun_connector_human___env__get_lan_ip[&quot;get_lan_ip&quot;]\n        urirun_connector_human___env__get_lan_url[&quot;get_lan_url&quot;]\n        urirun_connector_human___env__get_port[&quot;get_port&quot;]\n    end\n    subgraph urirun_connector_human___envelope\n        urirun_connector_human___envelope__fail[&quot;fail&quot;]\n        urirun_connector_human___envelope__ok[&quot;ok&quot;]\n    end\n    subgraph urirun_connector_human__connector\n        urirun_connector_human__connector__resolve_handler[&quot;resolve_handler&quot;]\n        urirun_connector_human__connector__local_dispatch[&quot;local_dispatch&quot;]\n    end\n    subgraph urirun_connector_human__episode\n        urirun_connector_human__episode___sha[&quot;_sha&quot;]\n        urirun_connector_human__episode__intent_signature[&quot;intent_signature&quot;]\n        urirun_connector_human__episode__environment_fingerprint[&quot;environment_fingerprint&quot;]\n    end\n    subgraph urirun_connector_human__handlers\n        urirun_connector_human__handlers__satisfy_precondition[&quot;satisfy_precondition&quot;]\n        urirun_connector_human__handlers__request_task[&quot;request_task&quot;]\n        urirun_connector_human__handlers__poll_task[&quot;poll_task&quot;]\n        urirun_connector_human__handlers__resolve_task[&quot;resolve_task&quot;]\n        urirun_connector_human__handlers__cancel_task[&quot;cancel_task&quot;]\n        urirun_connector_human__handlers___node_of[&quot;_node_of&quot;]\n        urirun_connector_human__handlers__claim_task[&quot;claim_task&quot;]\n        urirun_connector_human__handlers___infer_kind[&quot;_infer_kind&quot;]\n    end\n    subgraph urirun_connector_human__store\n        urirun_connector_human__store___new_id[&quot;_new_id&quot;]\n        urirun_connector_human__store__TaskStore__append_event[&quot;append_event&quot;]\n        urirun_connector_human__store__TaskStore__cancel[&quot;cancel&quot;]\n        urirun_connector_human__store__TaskStore__resolve[&quot;resolve&quot;]\n        urirun_connector_human__store___now[&quot;_now&quot;]\n        urirun_connector_human__store__TaskStore__claim[&quot;claim&quot;]\n        urirun_connector_human__store__TaskStore__create_task[&quot;create_task&quot;]\n    end\n    subgraph urirun_connector_human__surface\n        urirun_connector_human__surface___print_qr[&quot;_print_qr&quot;]\n        urirun_connector_human__surface__serve[&quot;serve&quot;]\n    end\n    demo___shim__dispatch --&gt; demo___shim___inventory\n    demo___shim__dispatch --&gt; demo___shim___robot\n    demo___shim__dispatch --&gt; demo___shim___dispatch\n    demo___shim___ensure_satisfied --&gt; demo___shim__dispatch\n    demo___shim___ensure_satisfied --&gt; demo___shim__await_resolution\n    demo___shim___advance --&gt; demo___shim___ensure_satisfied\n    demo___shim___advance --&gt; demo___shim__await_resolution\n    demo___shim___advance --&gt; demo___shim__dispatch\n    demo___shim__rollback --&gt; demo___shim__dispatch\n    demo___shim__rollback --&gt; demo___shim___advance\n    demo___shim__run_flow --&gt; urirun_connector_human__episode__intent_signature\n    demo___shim__run_flow --&gt; urirun_connector_human__episode__environment_fingerprint\n    demo___shim__run_flow --&gt; demo___shim__dispatch\n    demo___shim__run_flow --&gt; demo___shim___advance\n    demo__demo__run_default --&gt; demo__demo__reset_state\n    demo__demo__run_fail_last --&gt; demo__demo__reset_state\n    demo__demo__run_serve --&gt; demo__demo__reset_state\n    demo__demo__run_serve --&gt; demo__demo__start_surface\n    demo__demo__main --&gt; demo__demo__run_serve\n    demo__demo__main --&gt; demo__demo__run_fail_last\n    demo__demo__main --&gt; demo__demo__run_default\n    demo__demo__main --&gt; urirun_connector_human___env__get_port\n    urirun_connector_human__store__TaskStore__create_task --&gt; urirun_connector_human__store___new_id\n    urirun_connector_human__store__TaskStore__create_task --&gt; urirun_connector_human__store___now\n    urirun_connector_human__store__TaskStore__claim --&gt; urirun_connector_human__store___now\n    urirun_connector_human__store__TaskStore__resolve --&gt; urirun_connector_human__store___now\n    urirun_connector_human__store__TaskStore__cancel --&gt; urirun_connector_human__store___now\n    urirun_connector_human__store__TaskStore__append_event --&gt; urirun_connector_human__store___now\n    urirun_connector_human__surface__serve --&gt; urirun_connector_human___env__get_lan_url\n    urirun_connector_human__surface__serve --&gt; urirun_connector_human__surface___print_qr\n    urirun_connector_human__surface__serve --&gt; urirun_connector_human___env__get_port\n    urirun_connector_human__handlers__request_task --&gt; urirun_connector_human__handlers___node_of\n    urirun_connector_human__handlers__request_task --&gt; urirun_connector_human__handlers___infer_kind\n    urirun_connector_human__handlers__request_task --&gt; urirun_connector_human___envelope__ok\n    urirun_connector_human__handlers__request_task --&gt; urirun_connector_human___envelope__fail\n    urirun_connector_human__handlers__poll_task --&gt; urirun_connector_human___envelope__fail\n    urirun_connector_human__handlers__poll_task --&gt; urirun_connector_human___envelope__ok\n    urirun_connector_human__handlers__resolve_task --&gt; urirun_connector_human___envelope__ok\n    urirun_connector_human__handlers__claim_task --&gt; urirun_connector_human___envelope__ok\n    urirun_connector_human__handlers__claim_task --&gt; urirun_connector_human___envelope__fail\n    urirun_connector_human__handlers__cancel_task --&gt; urirun_connector_human___envelope__ok\n    urirun_connector_human__handlers__cancel_task --&gt; urirun_connector_human___envelope__fail\n    urirun_connector_human__handlers__satisfy_precondition --&gt; urirun_connector_human__handlers___node_of\n    urirun_connector_human__handlers__satisfy_precondition --&gt; urirun_connector_human__episode__environment_fingerprint\n    urirun_connector_human__handlers__satisfy_precondition --&gt; urirun_connector_human___envelope__ok\n    urirun_connector_human__handlers__satisfy_precondition --&gt; urirun_connector_human___envelope__fail\n    urirun_connector_human__connector__local_dispatch --&gt; urirun_connector_human__connector__resolve_handler\n    urirun_connector_human___env__get_lan_url --&gt; urirun_connector_human___env__get_port\n    urirun_connector_human___env__get_lan_url --&gt; urirun_connector_human___env__get_lan_ip\n    urirun_connector_human__episode__intent_signature --&gt; urirun_connector_human__episode___sha\n    urirun_connector_human__episode__environment_fingerprint --&gt; urirun_connector_human__episode___sha\n", "is_subdir": false}, {"name": "compact_flow.mmd", "rel_path": "compact_flow.mmd", "path": "compact_flow.mmd", "size": "862B", "icon": "📈", "type": "mermaid", "type_name": "Mermaid", "content": "flowchart TD\n%% generated in 0.00s\n    demo___shim[&quot;demo._shim&lt;br/&gt;14 funcs&quot;]\n    demo__demo[&quot;demo.demo&lt;br/&gt;6 funcs&quot;]\n    urirun_connector_human___env[&quot;urirun_connector_human._env&lt;br/&gt;6 funcs&quot;]\n    urirun_connector_human___envelope[&quot;urirun_connector_human._envelope&lt;br/&gt;3 funcs&quot;]\n    urirun_connector_human__episode[&quot;urirun_connector_human.episode&lt;br/&gt;12 funcs&quot;]\n    urirun_connector_human__handlers[&quot;urirun_connector_human.handlers&lt;br/&gt;9 funcs&quot;]\n    urirun_connector_human__surface[&quot;urirun_connector_human.surface&lt;br/&gt;8 funcs&quot;]\n    urirun_connector_human__handlers ==&gt;|32| urirun_connector_human___envelope\n    urirun_connector_human__surface ==&gt;|8| urirun_connector_human___env\n    demo___shim --&gt;|2| urirun_connector_human__episode\n    demo__demo --&gt;|1| urirun_connector_human___env\n    urirun_connector_human__handlers --&gt;|1| urirun_connector_human__episode\n", "is_subdir": false}, {"name": "flow.mmd", "rel_path": "flow.mmd", "path": "flow.mmd", "size": "1.3KB", "icon": "📈", "type": "mermaid", "type_name": "Mermaid", "content": "flowchart TD\n%% generated in 0.00s\n\n    %% Entry points (blue)\n    classDef entry fill:#4dabf7,stroke:#1971c2,color:#fff\n\n    subgraph Core\n        demo___shim___inventory[&quot;_inventory&quot;]\n        demo___shim__dispatch[&quot;dispatch&quot;]\n        demo___shim__EventBus__drain[&quot;drain&quot;]\n        demo___shim__EventBus__step[&quot;step&quot;]\n        demo___shim__EventBus__note[&quot;note&quot;]\n        demo___shim__start_auto_worker[&quot;start_auto_worker&quot;]\n        demo___shim___ensure_satisfied[&quot;_ensure_satisfied&quot;]\n        demo___shim___advance(&quot;_advance CC=10&quot;)\n        demo___shim__rollback[&quot;rollback&quot;]\n        demo___shim__run_flow[&quot;run_flow&quot;]\n        demo__demo__main[&quot;main&quot;]\n        urirun_connector_human__urirun_bridge__request_task[&quot;request_task&quot;]\n        urirun_connector_human__urirun_bridge__poll_task[&quot;poll_task&quot;]\n        urirun_connector_human__urirun_bridge__resolve_task[&quot;resolve_task&quot;]\n        urirun_connector_human__urirun_bridge__cancel_task[&quot;cancel_task&quot;]\n        ...[&quot;+39 more&quot;]\n    end\n\n    class demo___shim__EventBus__drain,demo___shim__EventBus__step,demo___shim__EventBus__note,demo___shim__start_auto_worker,demo___shim__run_flow,demo__demo__main,urirun_connector_human__urirun_bridge__request_task,urirun_connector_human__urirun_bridge__poll_task,urirun_connector_human__urirun_bridge__resolve_task,urirun_connector_human__urirun_bridge__cancel_task entry\n", "is_subdir": false}, {"name": "prompt.txt", "rel_path": "prompt.txt", "path": "prompt.txt", "size": "2.9KB", "icon": "📄", "type": "text", "type_name": "Text", "content": "You are an AI assistant helping me understand and improve a codebase.\n# generated in 0.00s\nUse the attached/generated files as the authoritative context.\nYour goal is to refactor the project based on these files, not just summarize it.\n\nwe are in project path: human-connector\n\nFiles for analysis:\n\nNote: project/validation.toon.yaml and project/duplication.toon.yaml are generated by external tools (vallm and redup)\n- analysis.toon.yaml  (Health diagnostics - complexity metrics, god modules, coupling issues, refactoring priorities) [5KB]\n- map.toon.yaml  (Structural map - files, sizes, imports, exports, signatures, project header) [4KB]\n- evolution.toon.yaml  (Refactoring queue - ranked actions by impact/effort, risks, metrics targets, history) [1KB]\n- project.toon.yaml  (Compact project overview - generated from project.yaml data) [2KB]\n- context.md  (LLM narrative - architecture summary and project context) [14KB]\n- README.md  (Generated documentation - overview and usage guide) [9KB]\n\nTask:\n- Treat this prompt as a refactoring brief: identify the highest-priority changes and prepare concrete edits.\n- Use the file set to decide whether the first pass should focus on correctness, duplication, complexity reduction, or architecture cleanup.\n- If you can safely implement the refactor, do it; otherwise give an exact file-by-file change plan and test plan.\n- Use analysis.toon.yaml to locate high-CC functions and god modules that should be split first.\n- Keep module boundaries intact and update imports/exports according to map.toon.yaml.\n- Use evolution.toon.yaml as the execution backlog and work from the top-ranked items.\n- Keep project.toon.yaml aligned with the refactored architecture.\n\nPriority Order:\nP1 — Split or simplify the highest-CC / god modules identified in analysis.toon.yaml.\nP1 — Preserve module boundaries and update imports/exports according to map.toon.yaml.\nP2 — Keep the compact project overview in project.toon.yaml aligned with the refactor.\nP2 — Execute the highest-impact items from evolution.toon.yaml in order of benefit/risk.\n\nFocus Areas for Analysis:\n1. **Code Health Analysis** - Review complexity metrics, god modules, coupling issues from analysis.toon.yaml\n2. **Structural Map** - Use map.toon.yaml to inspect imports, exports, signatures, and the project header\n3. **Refactoring Priorities** - Examine ranked refactoring actions and risk assessment from evolution.toon.yaml\n4. **Project Overview** - Review the compact project overview from project.toon.yaml\n\nAnalysis Strategy:\n- Start with analysis.toon.yaml for health metrics, then map.toon.yaml for structure and signatures\n- Review evolution.toon.yaml for action priorities and next steps\n- Compare the compact project overview in project.toon.yaml with the main analysis files\n\nConstraints:\n- Prefer minimal, incremental changes.\n- Maintain full backward compatibility.\n- Base recommendations on concrete metrics from the provided files.\n- If uncertain, ask clarifying questions.\n", "is_subdir": false}, {"name": "mermaid.export", "rel_path": "mermaid.export", "path": "mermaid.export", "size": "10.7KB", "icon": "📄", "type": "unknown", "type_name": "EXPORT", "content": "[Binary file]", "is_subdir": false}, {"name": "analysis.toon.yaml", "rel_path": "analysis.toon.yaml", "path": "analysis.toon.yaml", "size": "5.2KB", "icon": "⚙️", "type": "yaml", "type_name": "YAML", "content": "# code2llm | 18f 2301L | python:11,txt:2,shell:2,json:2,toml:1 | 2026-07-14\n# generated in 0.01s\n# CC̅=3.6 | critical:3/84 | dups:0 | cycles:0\n\nHEALTH[3]:\n  🟡 CC    do_GET CC=18 (limit:15)\n  🟡 CC    poll_task CC=17 (limit:15)\n  🟡 CC    resolve_task CC=22 (limit:15)\n\nREFACTOR[1]:\n  1. split 3 high-CC methods  (CC&gt;15)\n\nPIPELINES[50]:\n  [1] Src [__init__]: __init__\n      PURITY: 100% pure\n  [2] Src [drain]: drain\n      PURITY: 100% pure\n  [3] Src [step]: step\n      PURITY: 100% pure\n  [4] Src [note]: note\n      PURITY: 100% pure\n  [5] Src [start_auto_worker]: start_auto_worker\n      PURITY: 100% pure\n  [6] Src [run_flow]: run_flow → intent_signature → _sha\n      PURITY: 100% pure\n  [7] Src [main]: main → run_serve → reset_state\n      PURITY: 100% pure\n  [8] Src [request_task]: request_task\n      PURITY: 100% pure\n  [9] Src [poll_task]: poll_task\n      PURITY: 100% pure\n  [10] Src [resolve_task]: resolve_task\n      PURITY: 100% pure\n  [11] Src [cancel_task]: cancel_task\n      PURITY: 100% pure\n  [12] Src [claim_task]: claim_task\n      PURITY: 100% pure\n  [13] Src [satisfy_precondition]: satisfy_precondition\n      PURITY: 100% pure\n  [14] Src [__init__]: __init__\n      PURITY: 100% pure\n  [15] Src [_conn]: _conn\n      PURITY: 100% pure\n  [16] Src [_init]: _init\n      PURITY: 100% pure\n  [17] Src [create_task]: create_task → _new_id\n      PURITY: 100% pure\n  [18] Src [get_task]: get_task\n      PURITY: 100% pure\n  [19] Src [list_open]: list_open\n      PURITY: 100% pure\n  [20] Src [claim]: claim → _now\n      PURITY: 100% pure\n  [21] Src [resolve]: resolve → _now\n      PURITY: 100% pure\n  [22] Src [cancel]: cancel → _now\n      PURITY: 100% pure\n  [23] Src [append_event]: append_event → _now\n      PURITY: 100% pure\n  [24] Src [events_since]: events_since\n      PURITY: 100% pure\n  [25] Src [latest_seq]: latest_seq\n      PURITY: 100% pure\n  [26] Src [_row_to_task]: _row_to_task\n      PURITY: 100% pure\n  [27] Src [_send]: _send\n      PURITY: 100% pure\n  [28] Src [_json]: _json\n      PURITY: 100% pure\n  [29] Src [do_GET]: do_GET → _qr_png\n      PURITY: 100% pure\n  [30] Src [do_POST]: do_POST\n      PURITY: 100% pure\n  [31] Src [serve]: serve → get_lan_url → get_port\n      PURITY: 100% pure\n  [32] Src [request_task]: request_task → _node_of\n      PURITY: 100% pure\n  [33] Src [poll_task]: poll_task → fail\n      PURITY: 100% pure\n  [34] Src [resolve_task]: resolve_task → ok\n      PURITY: 100% pure\n  [35] Src [claim_task]: claim_task → ok\n      PURITY: 100% pure\n  [36] Src [cancel_task]: cancel_task → ok\n      PURITY: 100% pure\n  [37] Src [satisfy_precondition]: satisfy_precondition → _node_of\n      PURITY: 100% pure\n  [38] Src [_bind]: _bind\n      PURITY: 100% pure\n  [39] Src [local_dispatch]: local_dispatch → resolve_handler\n      PURITY: 100% pure\n  [40] Src [build_connector]: build_connector\n      PURITY: 100% pure\n  [41] Src [_load_dotenv]: _load_dotenv\n      PURITY: 100% pure\n  [42] Src [__init__]: __init__\n      PURITY: 100% pure\n  [43] Src [_load]: _load\n      PURITY: 100% pure\n  [44] Src [_flush]: _flush\n      PURITY: 100% pure\n  [45] Src [remember_episode]: remember_episode\n      PURITY: 100% pure\n  [46] Src [known_good_episode]: known_good_episode\n      PURITY: 100% pure\n  [47] Src [remember_proof]: remember_proof\n      PURITY: 100% pure\n  [48] Src [recall_proof]: recall_proof\n      PURITY: 100% pure\n  [49] Src [drift]: drift\n      PURITY: 100% pure\n  [50] Src [forget]: forget\n      PURITY: 100% pure\n\nLAYERS:\n  demo/                           CC̄=3.6    ←in:0  →out:3\n  │ _shim                      260L  1C   14m  CC=12     ←0\n  │ demo                       120L  0C    6m  CC=4      ←0\n  │\n  urirun_connector_human/         CC̄=3.6    ←in:3  →out:0\n  │ !! surface                    517L  1C    8m  CC=18     ←0\n  │ !! handlers                   366L  0C    9m  CC=22     ←0\n  │ store                      267L  1C   15m  CC=10     ←0\n  │ urirun_bridge              220L  0C    7m  CC=1      ←0\n  │ episode                    120L  1C   12m  CC=4      ←2\n  │ connector                   90L  0C    4m  CC=4      ←0\n  │ _env                        63L  0C    6m  CC=9      ←2\n  │ bindings.json               51L  0C    0m  CC=0.0    ←0\n  │ _envelope                   36L  0C    3m  CC=2      ←1\n  │ __init__                    24L  0C    0m  CC=0.0    ←0\n  │\n  ./                              CC̄=0.0    ←in:0  →out:0\n  │ project.sh                  66L  0C    0m  CC=0.0    ←0\n  │ pyproject.toml              13L  0C    0m  CC=0.0    ←0\n  │ local.dev.txt                8L  0C    0m  CC=0.0    ←0\n  │ tree.sh                      4L  0C    0m  CC=0.0    ←0\n  │ requirements.txt             2L  0C    0m  CC=0.0    ←0\n  │\n  flows/                          CC̄=0.0    ←in:0  →out:0\n  │ fulfillment_cell.flow.json    74L  0C    0m  CC=0.0    ←0\n  │\n\nCOUPLING:\n                                            demo  urirun_connector_human\n                    demo                      ──                       3\n  urirun_connector_human                      ←3                      ──\n  CYCLES: none\n\nEXTERNAL:\n  validation: run `vallm batch .` → validation.toon\n  duplication: run `redup scan .` → duplication.toon\n", "is_subdir": false}, {"name": "calls.toon.yaml", "rel_path": "calls.toon.yaml", "path": "calls.toon.yaml", "size": "6.5KB", "icon": "⚙️", "type": "yaml", "type_name": "YAML", "content": "# code2llm call graph | /home/tom/github/if-uri/human-connector\n# generated in 0.02s\n# nodes: 42 | edges: 51 | modules: 9\n# CC̄=3.6\n\nHUBS[20]:\n  demo._shim.run_flow\n    CC=12  in:0  out:30  total:30\n  urirun_connector_human.handlers.satisfy_precondition\n    CC=14  in:0  out:24  total:24\n  urirun_connector_human.handlers.poll_task\n    CC=17  in:0  out:23  total:23\n  urirun_connector_human.handlers.resolve_task\n    CC=22  in:0  out:23  total:23\n  demo._shim._advance\n    CC=10  in:2  out:18  total:20\n  urirun_connector_human._envelope.fail\n    CC=2  in:18  out:1  total:19\n  urirun_connector_human.handlers.request_task\n    CC=5  in:0  out:17  total:17\n  demo.demo.run_default\n    CC=1  in:1  out:15  total:16\n  urirun_connector_human.surface.serve\n    CC=5  in:0  out:14  total:14\n  demo.demo.run_fail_last\n    CC=1  in:1  out:12  total:13\n  urirun_connector_human.store.TaskStore.create_task\n    CC=6  in:0  out:12  total:12\n  demo._shim.dispatch\n    CC=5  in:6  out:5  total:11\n  demo.demo.run_serve\n    CC=1  in:1  out:10  total:11\n  demo._shim._ensure_satisfied\n    CC=6  in:1  out:10  total:11\n  urirun_connector_human._envelope.ok\n    CC=1  in:9  out:1  total:10\n  demo._shim.rollback\n    CC=4  in:1  out:9  total:10\n  demo.demo.main\n    CC=4  in:0  out:9  total:9\n  urirun_connector_human.handlers.claim_task\n    CC=5  in:0  out:9  total:9\n  urirun_connector_human.handlers.cancel_task\n    CC=4  in:0  out:7  total:7\n  demo.demo.reset_state\n    CC=3  in:3  out:3  total:6\n\nMODULES:\n  demo._shim  [9 funcs]\n    _advance  CC=10  out:18\n    _dispatch  CC=2  out:1\n    _ensure_satisfied  CC=6  out:10\n    _inventory  CC=1  out:1\n    _robot  CC=1  out:2\n    await_resolution  CC=4  out:4\n    dispatch  CC=5  out:5\n    rollback  CC=4  out:9\n    run_flow  CC=12  out:30\n  demo.demo  [6 funcs]\n    main  CC=4  out:9\n    reset_state  CC=3  out:3\n    run_default  CC=1  out:15\n    run_fail_last  CC=1  out:12\n    run_serve  CC=1  out:10\n    start_surface  CC=1  out:3\n  urirun_connector_human._env  [3 funcs]\n    get_lan_ip  CC=4  out:5\n    get_lan_url  CC=2  out:2\n    get_port  CC=1  out:2\n  urirun_connector_human._envelope  [2 funcs]\n    fail  CC=2  out:1\n    ok  CC=1  out:1\n  urirun_connector_human.connector  [2 funcs]\n    local_dispatch  CC=3  out:2\n    resolve_handler  CC=3  out:2\n  urirun_connector_human.episode  [3 funcs]\n    _sha  CC=1  out:3\n    environment_fingerprint  CC=2  out:3\n    intent_signature  CC=2  out:4\n  urirun_connector_human.handlers  [8 funcs]\n    _infer_kind  CC=4  out:3\n    _node_of  CC=3  out:2\n    cancel_task  CC=4  out:7\n    claim_task  CC=5  out:9\n    poll_task  CC=17  out:23\n    request_task  CC=5  out:17\n    resolve_task  CC=22  out:23\n    satisfy_precondition  CC=14  out:24\n  urirun_connector_human.store  [7 funcs]\n    append_event  CC=1  out:4\n    cancel  CC=3  out:5\n    claim  CC=3  out:5\n    create_task  CC=6  out:12\n    resolve  CC=5  out:6\n    _new_id  CC=1  out:1\n    _now  CC=1  out:1\n  urirun_connector_human.surface  [2 funcs]\n    _print_qr  CC=2  out:4\n    serve  CC=5  out:14\n\nEDGES:\n  demo._shim.dispatch → demo._shim._inventory\n  demo._shim.dispatch → demo._shim._robot\n  demo._shim.dispatch → demo._shim._dispatch\n  demo._shim._ensure_satisfied → demo._shim.dispatch\n  demo._shim._ensure_satisfied → demo._shim.await_resolution\n  demo._shim._advance → demo._shim._ensure_satisfied\n  demo._shim._advance → demo._shim.await_resolution\n  demo._shim._advance → demo._shim.dispatch\n  demo._shim.rollback → demo._shim.dispatch\n  demo._shim.rollback → demo._shim._advance\n  demo._shim.run_flow → urirun_connector_human.episode.intent_signature\n  demo._shim.run_flow → urirun_connector_human.episode.environment_fingerprint\n  demo._shim.run_flow → demo._shim.dispatch\n  demo._shim.run_flow → demo._shim._advance\n  demo.demo.run_default → demo.demo.reset_state\n  demo.demo.run_fail_last → demo.demo.reset_state\n  demo.demo.run_serve → demo.demo.reset_state\n  demo.demo.run_serve → demo.demo.start_surface\n  demo.demo.main → demo.demo.run_serve\n  demo.demo.main → demo.demo.run_fail_last\n  demo.demo.main → demo.demo.run_default\n  demo.demo.main → urirun_connector_human._env.get_port\n  urirun_connector_human.store.TaskStore.create_task → urirun_connector_human.store._new_id\n  urirun_connector_human.store.TaskStore.create_task → urirun_connector_human.store._now\n  urirun_connector_human.store.TaskStore.claim → urirun_connector_human.store._now\n  urirun_connector_human.store.TaskStore.resolve → urirun_connector_human.store._now\n  urirun_connector_human.store.TaskStore.cancel → urirun_connector_human.store._now\n  urirun_connector_human.store.TaskStore.append_event → urirun_connector_human.store._now\n  urirun_connector_human.surface.serve → urirun_connector_human._env.get_lan_url\n  urirun_connector_human.surface.serve → urirun_connector_human.surface._print_qr\n  urirun_connector_human.surface.serve → urirun_connector_human._env.get_port\n  urirun_connector_human.handlers.request_task → urirun_connector_human.handlers._node_of\n  urirun_connector_human.handlers.request_task → urirun_connector_human.handlers._infer_kind\n  urirun_connector_human.handlers.request_task → urirun_connector_human._envelope.ok\n  urirun_connector_human.handlers.request_task → urirun_connector_human._envelope.fail\n  urirun_connector_human.handlers.poll_task → urirun_connector_human._envelope.fail\n  urirun_connector_human.handlers.poll_task → urirun_connector_human._envelope.ok\n  urirun_connector_human.handlers.resolve_task → urirun_connector_human._envelope.ok\n  urirun_connector_human.handlers.claim_task → urirun_connector_human._envelope.ok\n  urirun_connector_human.handlers.claim_task → urirun_connector_human._envelope.fail\n  urirun_connector_human.handlers.cancel_task → urirun_connector_human._envelope.ok\n  urirun_connector_human.handlers.cancel_task → urirun_connector_human._envelope.fail\n  urirun_connector_human.handlers.satisfy_precondition → urirun_connector_human.handlers._node_of\n  urirun_connector_human.handlers.satisfy_precondition → urirun_connector_human.episode.environment_fingerprint\n  urirun_connector_human.handlers.satisfy_precondition → urirun_connector_human._envelope.ok\n  urirun_connector_human.handlers.satisfy_precondition → urirun_connector_human._envelope.fail\n  urirun_connector_human.connector.local_dispatch → urirun_connector_human.connector.resolve_handler\n  urirun_connector_human._env.get_lan_url → urirun_connector_human._env.get_port\n  urirun_connector_human._env.get_lan_url → urirun_connector_human._env.get_lan_ip\n  urirun_connector_human.episode.intent_signature → urirun_connector_human.episode._sha\n", "is_subdir": false}, {"name": "calls.yaml", "rel_path": "calls.yaml", "path": "calls.yaml", "size": "16.9KB", "icon": "⚙️", "type": "yaml", "type_name": "YAML", "content": "project: /home/tom/github/if-uri/human-connector\ngenerated_from: code2llm call graph analysis\nstats:\n  total_nodes: 42\n  total_edges: 51\n  modules_count: 9\nnodes:\n  urirun_connector_human.handlers.satisfy_precondition:\n    name: satisfy_precondition\n    module: urirun_connector_human.handlers\n    line: 284\n    cyclomatic_complexity: 14\n    calls_out: 24\n    calls_in: 0\n  demo.demo.run_fail_last:\n    name: run_fail_last\n    module: demo.demo\n    line: 71\n    cyclomatic_complexity: 1\n    calls_out: 12\n    calls_in: 1\n  urirun_connector_human.handlers.request_task:\n    name: request_task\n    module: urirun_connector_human.handlers\n    line: 64\n    cyclomatic_complexity: 5\n    calls_out: 17\n    calls_in: 0\n  demo.demo.reset_state:\n    name: reset_state\n    module: demo.demo\n    line: 33\n    cyclomatic_complexity: 3\n    calls_out: 3\n    calls_in: 3\n  urirun_connector_human._envelope.fail:\n    name: fail\n    module: urirun_connector_human._envelope\n    line: 24\n    cyclomatic_complexity: 2\n    calls_out: 1\n    calls_in: 18\n  demo._shim.dispatch:\n    name: dispatch\n    module: demo._shim\n    line: 68\n    cyclomatic_complexity: 5\n    calls_out: 5\n    calls_in: 6\n  demo.demo.run_serve:\n    name: run_serve\n    module: demo.demo\n    line: 86\n    cyclomatic_complexity: 1\n    calls_out: 10\n    calls_in: 1\n  urirun_connector_human.handlers.poll_task:\n    name: poll_task\n    module: urirun_connector_human.handlers\n    line: 126\n    cyclomatic_complexity: 17\n    calls_out: 23\n    calls_in: 0\n  urirun_connector_human.handlers.resolve_task:\n    name: resolve_task\n    module: urirun_connector_human.handlers\n    line: 196\n    cyclomatic_complexity: 22\n    calls_out: 23\n    calls_in: 0\n  urirun_connector_human.episode._sha:\n    name: _sha\n    module: urirun_connector_human.episode\n    line: 35\n    cyclomatic_complexity: 1\n    calls_out: 3\n    calls_in: 2\n  urirun_connector_human.store._new_id:\n    name: _new_id\n    module: urirun_connector_human.store\n    line: 33\n    cyclomatic_complexity: 1\n    calls_out: 1\n    calls_in: 1\n  demo._shim._dispatch:\n    name: _dispatch\n    module: demo._shim\n    line: 57\n    cyclomatic_complexity: 2\n    calls_out: 1\n    calls_in: 1\n  demo.demo.run_default:\n    name: run_default\n    module: demo.demo\n    line: 50\n    cyclomatic_complexity: 1\n    calls_out: 15\n    calls_in: 1\n  urirun_connector_human.handlers.cancel_task:\n    name: cancel_task\n    module: urirun_connector_human.handlers\n    line: 271\n    cyclomatic_complexity: 4\n    calls_out: 7\n    calls_in: 0\n  urirun_connector_human.connector.resolve_handler:\n    name: resolve_handler\n    module: urirun_connector_human.connector\n    line: 54\n    cyclomatic_complexity: 3\n    calls_out: 2\n    calls_in: 1\n  urirun_connector_human._envelope.ok:\n    name: ok\n    module: urirun_connector_human._envelope\n    line: 18\n    cyclomatic_complexity: 1\n    calls_out: 1\n    calls_in: 9\n  demo._shim.run_flow:\n    name: run_flow\n    module: demo._shim\n    line: 214\n    cyclomatic_complexity: 12\n    calls_out: 30\n    calls_in: 0\n  urirun_connector_human.store.TaskStore.append_event:\n    name: append_event\n    module: urirun_connector_human.store\n    line: 210\n    cyclomatic_complexity: 1\n    calls_out: 4\n    calls_in: 0\n  urirun_connector_human.handlers._node_of:\n    name: _node_of\n    module: urirun_connector_human.handlers\n    line: 38\n    cyclomatic_complexity: 3\n    calls_out: 2\n    calls_in: 2\n  urirun_connector_human.surface._print_qr:\n    name: _print_qr\n    module: urirun_connector_human.surface\n    line: 361\n    cyclomatic_complexity: 2\n    calls_out: 4\n    calls_in: 1\n  urirun_connector_human.store.TaskStore.cancel:\n    name: cancel\n    module: urirun_connector_human.store\n    line: 196\n    cyclomatic_complexity: 3\n    calls_out: 5\n    calls_in: 0\n  demo._shim._robot:\n    name: _robot\n    module: demo._shim\n    line: 41\n    cyclomatic_complexity: 1\n    calls_out: 2\n    calls_in: 1\n  urirun_connector_human.store.TaskStore.resolve:\n    name: resolve\n    module: urirun_connector_human.store\n    line: 168\n    cyclomatic_complexity: 5\n    calls_out: 6\n    calls_in: 0\n  urirun_connector_human.store._now:\n    name: _now\n    module: urirun_connector_human.store\n    line: 29\n    cyclomatic_complexity: 1\n    calls_out: 1\n    calls_in: 5\n  urirun_connector_human.episode.intent_signature:\n    name: intent_signature\n    module: urirun_connector_human.episode\n    line: 39\n    cyclomatic_complexity: 2\n    calls_out: 4\n    calls_in: 1\n  urirun_connector_human._env.get_lan_ip:\n    name: get_lan_ip\n    module: urirun_connector_human._env\n    line: 47\n    cyclomatic_complexity: 4\n    calls_out: 5\n    calls_in: 1\n  demo._shim._inventory:\n    name: _inventory\n    module: demo._shim\n    line: 34\n    cyclomatic_complexity: 1\n    calls_out: 1\n    calls_in: 1\n  demo._shim.await_resolution:\n    name: await_resolution\n    module: demo._shim\n    line: 141\n    cyclomatic_complexity: 4\n    calls_out: 4\n    calls_in: 2\n  demo.demo.start_surface:\n    name: start_surface\n    module: demo.demo\n    line: 44\n    cyclomatic_complexity: 1\n    calls_out: 3\n    calls_in: 1\n  demo._shim._advance:\n    name: _advance\n    module: demo._shim\n    line: 167\n    cyclomatic_complexity: 10\n    calls_out: 18\n    calls_in: 2\n  urirun_connector_human.episode.environment_fingerprint:\n    name: environment_fingerprint\n    module: urirun_connector_human.episode\n    line: 45\n    cyclomatic_complexity: 2\n    calls_out: 3\n    calls_in: 2\n  urirun_connector_human.connector.local_dispatch:\n    name: local_dispatch\n    module: urirun_connector_human.connector\n    line: 62\n    cyclomatic_complexity: 3\n    calls_out: 2\n    calls_in: 0\n  urirun_connector_human.store.TaskStore.claim:\n    name: claim\n    module: urirun_connector_human.store\n    line: 155\n    cyclomatic_complexity: 3\n    calls_out: 5\n    calls_in: 0\n  urirun_connector_human._env.get_lan_url:\n    name: get_lan_url\n    module: urirun_connector_human._env\n    line: 61\n    cyclomatic_complexity: 2\n    calls_out: 2\n    calls_in: 3\n  demo._shim._ensure_satisfied:\n    name: _ensure_satisfied\n    module: demo._shim\n    line: 154\n    cyclomatic_complexity: 6\n    calls_out: 10\n    calls_in: 1\n  demo.demo.main:\n    name: main\n    module: demo.demo\n    line: 101\n    cyclomatic_complexity: 4\n    calls_out: 9\n    calls_in: 0\n  urirun_connector_human.surface.serve:\n    name: serve\n    module: urirun_connector_human.surface\n    line: 488\n    cyclomatic_complexity: 5\n    calls_out: 14\n    calls_in: 0\n  urirun_connector_human.handlers.claim_task:\n    name: claim_task\n    module: urirun_connector_human.handlers\n    line: 253\n    cyclomatic_complexity: 5\n    calls_out: 9\n    calls_in: 0\n  demo._shim.rollback:\n    name: rollback\n    module: demo._shim\n    line: 202\n    cyclomatic_complexity: 4\n    calls_out: 9\n    calls_in: 1\n  urirun_connector_human._env.get_port:\n    name: get_port\n    module: urirun_connector_human._env\n    line: 35\n    cyclomatic_complexity: 1\n    calls_out: 2\n    calls_in: 3\n  urirun_connector_human.handlers._infer_kind:\n    name: _infer_kind\n    module: urirun_connector_human.handlers\n    line: 50\n    cyclomatic_complexity: 4\n    calls_out: 3\n    calls_in: 1\n  urirun_connector_human.store.TaskStore.create_task:\n    name: create_task\n    module: urirun_connector_human.store\n    line: 102\n    cyclomatic_complexity: 6\n    calls_out: 12\n    calls_in: 0\nedges:\n- caller: demo._shim.dispatch\n  callee: demo._shim._inventory\n  call_type: resolved\n- caller: demo._shim.dispatch\n  callee: demo._shim._robot\n  call_type: resolved\n- caller: demo._shim.dispatch\n  callee: demo._shim._dispatch\n  call_type: resolved\n- caller: demo._shim._ensure_satisfied\n  callee: demo._shim.dispatch\n  call_type: resolved\n- caller: demo._shim._ensure_satisfied\n  callee: demo._shim.await_resolution\n  call_type: resolved\n- caller: demo._shim._advance\n  callee: demo._shim._ensure_satisfied\n  call_type: resolved\n- caller: demo._shim._advance\n  callee: demo._shim.await_resolution\n  call_type: resolved\n- caller: demo._shim._advance\n  callee: demo._shim.dispatch\n  call_type: resolved\n- caller: demo._shim.rollback\n  callee: demo._shim.dispatch\n  call_type: resolved\n- caller: demo._shim.rollback\n  callee: demo._shim._advance\n  call_type: resolved\n- caller: demo._shim.run_flow\n  callee: urirun_connector_human.episode.intent_signature\n  call_type: resolved\n- caller: demo._shim.run_flow\n  callee: urirun_connector_human.episode.environment_fingerprint\n  call_type: resolved\n- caller: demo._shim.run_flow\n  callee: demo._shim.dispatch\n  call_type: resolved\n- caller: demo._shim.run_flow\n  callee: demo._shim._advance\n  call_type: resolved\n- caller: demo.demo.run_default\n  callee: demo.demo.reset_state\n  call_type: resolved\n- caller: demo.demo.run_fail_last\n  callee: demo.demo.reset_state\n  call_type: resolved\n- caller: demo.demo.run_serve\n  callee: demo.demo.reset_state\n  call_type: resolved\n- caller: demo.demo.run_serve\n  callee: demo.demo.start_surface\n  call_type: resolved\n- caller: demo.demo.main\n  callee: demo.demo.run_serve\n  call_type: resolved\n- caller: demo.demo.main\n  callee: demo.demo.run_fail_last\n  call_type: resolved\n- caller: demo.demo.main\n  callee: demo.demo.run_default\n  call_type: resolved\n- caller: demo.demo.main\n  callee: urirun_connector_human._env.get_port\n  call_type: resolved\n- caller: urirun_connector_human.store.TaskStore.create_task\n  callee: urirun_connector_human.store._new_id\n  call_type: resolved\n- caller: urirun_connector_human.store.TaskStore.create_task\n  callee: urirun_connector_human.store._now\n  call_type: resolved\n- caller: urirun_connector_human.store.TaskStore.claim\n  callee: urirun_connector_human.store._now\n  call_type: resolved\n- caller: urirun_connector_human.store.TaskStore.resolve\n  callee: urirun_connector_human.store._now\n  call_type: resolved\n- caller: urirun_connector_human.store.TaskStore.cancel\n  callee: urirun_connector_human.store._now\n  call_type: resolved\n- caller: urirun_connector_human.store.TaskStore.append_event\n  callee: urirun_connector_human.store._now\n  call_type: resolved\n- caller: urirun_connector_human.surface.serve\n  callee: urirun_connector_human._env.get_lan_url\n  call_type: resolved\n- caller: urirun_connector_human.surface.serve\n  callee: urirun_connector_human.surface._print_qr\n  call_type: resolved\n- caller: urirun_connector_human.surface.serve\n  callee: urirun_connector_human._env.get_port\n  call_type: resolved\n- caller: urirun_connector_human.handlers.request_task\n  callee: urirun_connector_human.handlers._node_of\n  call_type: resolved\n- caller: urirun_connector_human.handlers.request_task\n  callee: urirun_connector_human.handlers._infer_kind\n  call_type: resolved\n- caller: urirun_connector_human.handlers.request_task\n  callee: urirun_connector_human._envelope.ok\n  call_type: resolved\n- caller: urirun_connector_human.handlers.request_task\n  callee: urirun_connector_human._envelope.fail\n  call_type: resolved\n- caller: urirun_connector_human.handlers.poll_task\n  callee: urirun_connector_human._envelope.fail\n  call_type: resolved\n- caller: urirun_connector_human.handlers.poll_task\n  callee: urirun_connector_human._envelope.ok\n  call_type: resolved\n- caller: urirun_connector_human.handlers.resolve_task\n  callee: urirun_connector_human._envelope.ok\n  call_type: resolved\n- caller: urirun_connector_human.handlers.claim_task\n  callee: urirun_connector_human._envelope.ok\n  call_type: resolved\n- caller: urirun_connector_human.handlers.claim_task\n  callee: urirun_connector_human._envelope.fail\n  call_type: resolved\n- caller: urirun_connector_human.handlers.cancel_task\n  callee: urirun_connector_human._envelope.ok\n  call_type: resolved\n- caller: urirun_connector_human.handlers.cancel_task\n  callee: urirun_connector_human._envelope.fail\n  call_type: resolved\n- caller: urirun_connector_human.handlers.satisfy_precondition\n  callee: urirun_connector_human.handlers._node_of\n  call_type: resolved\n- caller: urirun_connector_human.handlers.satisfy_precondition\n  callee: urirun_connector_human.episode.environment_fingerprint\n  call_type: resolved\n- caller: urirun_connector_human.handlers.satisfy_precondition\n  callee: urirun_connector_human._envelope.ok\n  call_type: resolved\n- caller: urirun_connector_human.handlers.satisfy_precondition\n  callee: urirun_connector_human._envelope.fail\n  call_type: resolved\n- caller: urirun_connector_human.connector.local_dispatch\n  callee: urirun_connector_human.connector.resolve_handler\n  call_type: resolved\n- caller: urirun_connector_human._env.get_lan_url\n  callee: urirun_connector_human._env.get_port\n  call_type: resolved\n- caller: urirun_connector_human._env.get_lan_url\n  callee: urirun_connector_human._env.get_lan_ip\n  call_type: resolved\n- caller: urirun_connector_human.episode.intent_signature\n  callee: urirun_connector_human.episode._sha\n  call_type: resolved\n- caller: urirun_connector_human.episode.environment_fingerprint\n  callee: urirun_connector_human.episode._sha\n  call_type: resolved\nmodules:\n  demo._shim:\n  - demo._shim._advance\n  - demo._shim._dispatch\n  - demo._shim._ensure_satisfied\n  - demo._shim._inventory\n  - demo._shim._robot\n  - demo._shim.await_resolution\n  - demo._shim.dispatch\n  - demo._shim.rollback\n  - demo._shim.run_flow\n  demo.demo:\n  - demo.demo.main\n  - demo.demo.reset_state\n  - demo.demo.run_default\n  - demo.demo.run_fail_last\n  - demo.demo.run_serve\n  - demo.demo.start_surface\n  urirun_connector_human._env:\n  - urirun_connector_human._env.get_lan_ip\n  - urirun_connector_human._env.get_lan_url\n  - urirun_connector_human._env.get_port\n  urirun_connector_human._envelope:\n  - urirun_connector_human._envelope.fail\n  - urirun_connector_human._envelope.ok\n  urirun_connector_human.connector:\n  - urirun_connector_human.connector.local_dispatch\n  - urirun_connector_human.connector.resolve_handler\n  urirun_connector_human.episode:\n  - urirun_connector_human.episode._sha\n  - urirun_connector_human.episode.environment_fingerprint\n  - urirun_connector_human.episode.intent_signature\n  urirun_connector_human.handlers:\n  - urirun_connector_human.handlers._infer_kind\n  - urirun_connector_human.handlers._node_of\n  - urirun_connector_human.handlers.cancel_task\n  - urirun_connector_human.handlers.claim_task\n  - urirun_connector_human.handlers.poll_task\n  - urirun_connector_human.handlers.request_task\n  - urirun_connector_human.handlers.resolve_task\n  - urirun_connector_human.handlers.satisfy_precondition\n  urirun_connector_human.store:\n  - urirun_connector_human.store.TaskStore.append_event\n  - urirun_connector_human.store.TaskStore.cancel\n  - urirun_connector_human.store.TaskStore.claim\n  - urirun_connector_human.store.TaskStore.create_task\n  - urirun_connector_human.store.TaskStore.resolve\n  - urirun_connector_human.store._new_id\n  - urirun_connector_human.store._now\n  urirun_connector_human.surface:\n  - urirun_connector_human.surface._print_qr\n  - urirun_connector_human.surface.serve\nentry_points:\n- demo._shim.EventBus.__init__\n- demo._shim.EventBus.drain\n- demo._shim.EventBus.note\n- demo._shim.EventBus.step\n- demo._shim.run_flow\n- demo._shim.start_auto_worker\n- demo.demo.main\n- urirun_connector_human._env._load_dotenv\n- urirun_connector_human.connector._bind\n- urirun_connector_human.connector.build_connector\n- urirun_connector_human.connector.local_dispatch\n- urirun_connector_human.episode.TwinMemory.__init__\n- urirun_connector_human.episode.TwinMemory._flush\n- urirun_connector_human.episode.TwinMemory._load\n- urirun_connector_human.episode.TwinMemory.drift\n- urirun_connector_human.episode.TwinMemory.forget\n- urirun_connector_human.episode.TwinMemory.known_good_episode\n- urirun_connector_human.episode.TwinMemory.recall_proof\n- urirun_connector_human.episode.TwinMemory.remember_episode\n- urirun_connector_human.episode.TwinMemory.remember_proof\n- urirun_connector_human.handlers.cancel_task\n- urirun_connector_human.handlers.claim_task\n- urirun_connector_human.handlers.poll_task\n- urirun_connector_human.handlers.request_task\n- urirun_connector_human.handlers.resolve_task\n- urirun_connector_human.handlers.satisfy_precondition\n- urirun_connector_human.store.TaskStore.__init__\n- urirun_connector_human.store.TaskStore._conn\n- urirun_connector_human.store.TaskStore._init\n- urirun_connector_human.store.TaskStore._row_to_task\n- urirun_connector_human.store.TaskStore.append_event\n- urirun_connector_human.store.TaskStore.cancel\n- urirun_connector_human.store.TaskStore.claim\n- urirun_connector_human.store.TaskStore.create_task\n- urirun_connector_human.store.TaskStore.events_since\n- urirun_connector_human.store.TaskStore.get_task\n- urirun_connector_human.store.TaskStore.latest_seq\n- urirun_connector_human.store.TaskStore.list_open\n- urirun_connector_human.store.TaskStore.resolve\n- urirun_connector_human.surface.Handler._json\n- urirun_connector_human.surface.Handler._send\n- urirun_connector_human.surface.Handler.do_GET\n- urirun_connector_human.surface.Handler.do_POST\n- urirun_connector_human.surface.Handler.log_message\n- urirun_connector_human.surface.serve\n- urirun_connector_human.urirun_bridge.cancel_task\n- urirun_connector_human.urirun_bridge.claim_task\n- urirun_connector_human.urirun_bridge.poll_task\n- urirun_connector_human.urirun_bridge.request_task\n- urirun_connector_human.urirun_bridge.resolve_task\n- urirun_connector_human.urirun_bridge.satisfy_precondition\n- urirun_connector_human.urirun_bridge.urirun_bindings\n", "is_subdir": false}, {"name": "evolution.toon.yaml", "rel_path": "evolution.toon.yaml", "path": "evolution.toon.yaml", "size": "1.9KB", "icon": "⚙️", "type": "yaml", "type_name": "YAML", "content": "# code2llm/evolution | 84 func | 10f | 2026-07-14\n# generated in 0.00s\n\nNEXT[4] (ranked by impact):\n  [1] !! SPLIT           urirun_connector_human/surface.py\n      WHY: 517L, 1 classes, max CC=18\n      EFFORT: ~4h  IMPACT: 9306\n\n  [2] !  SPLIT-FUNC      Handler.do_GET  CC=18  fan=23\n      WHY: CC=18 exceeds 15\n      EFFORT: ~1h  IMPACT: 414\n\n  [3] !  SPLIT-FUNC      resolve_task  CC=22  fan=8\n      WHY: CC=22 exceeds 15\n      EFFORT: ~1h  IMPACT: 176\n\n  [4] !  SPLIT-FUNC      poll_task  CC=17  fan=10\n      WHY: CC=17 exceeds 15\n      EFFORT: ~1h  IMPACT: 170\n\n\nRISKS[1]:\n  ⚠ Splitting urirun_connector_human/surface.py may break 8 import paths\n\nMETRICS-TARGET:\n  CC̄:          3.6 → ≤2.5\n  max-CC:      22 → ≤11\n  god-modules: 1 → 0\n  high-CC(≥15): 3 → ≤1\n  hub-types:   0 → ≤0\n\nPATTERNS (language parser shared logic):\n  _extract_declarations() in base.py — unified extraction for:\n    - TypeScript: interfaces, types, classes, functions, arrow funcs\n    - PHP: namespaces, traits, classes, functions, includes\n    - Ruby: modules, classes, methods, requires\n    - C++: classes, structs, functions, #includes\n    - C#: classes, interfaces, methods, usings\n    - Java: classes, interfaces, methods, imports\n    - Go: packages, functions, structs\n    - Rust: modules, functions, traits, use statements\n\n  Shared regex patterns per language:\n    - import: language-specific import/require/using patterns\n    - class: class/struct/trait declarations with inheritance\n    - function: function/method signatures with visibility\n    - brace_tracking: for C-family languages ({ })\n    - end_keyword_tracking: for Ruby (module/class/def...end)\n\n  Benefits:\n    - Consistent extraction logic across all languages\n    - Reduced code duplication (~70% reduction in parser LOC)\n    - Easier maintenance: fix once, apply everywhere\n    - Standardized FunctionInfo/ClassInfo models\n\nHISTORY:\n  prev CC̄=3.6 → now CC̄=3.6\n", "is_subdir": false}, {"name": "map.toon.yaml", "rel_path": "map.toon.yaml", "path": "map.toon.yaml", "size": "4.1KB", "icon": "⚙️", "type": "yaml", "type_name": "YAML", "content": "# human-connector | 18f 2301L | txt:2,toml:1,shell:2,python:11,json:2 | 2026-07-14\n# generated in 0.00s\n# stats: 84 func | 0 cls | 18 mod | CC̄=3.6 | critical:3 | cycles:0\n# alerts[5]: fan-out Handler.do_GET=23; CC resolve_task=22; fan-out run_flow=19; CC Handler.do_GET=18; CC poll_task=17\n# hotspots[5]: Handler.do_GET fan=23; run_flow fan=19; Handler.do_POST fan=16; satisfy_precondition fan=13; _load_dotenv fan=12\n# evolution: CC̄ 3.6→3.6 (flat 0.0)\n# Keys: M=modules, D=details, i=imports, e=exports, c=classes, f=functions, m=methods\nM[18]:\n  demo/_shim.py,260\n  demo/demo.py,120\n  flows/fulfillment_cell.flow.json,74\n  local.dev.txt,8\n  project.sh,66\n  pyproject.toml,13\n  requirements.txt,2\n  tree.sh,4\n  urirun_connector_human/__init__.py,24\n  urirun_connector_human/_env.py,63\n  urirun_connector_human/_envelope.py,36\n  urirun_connector_human/bindings.json,51\n  urirun_connector_human/connector.py,90\n  urirun_connector_human/episode.py,120\n  urirun_connector_human/handlers.py,366\n  urirun_connector_human/store.py,267\n  urirun_connector_human/surface.py,517\n  urirun_connector_human/urirun_bridge.py,220\nD:\n  urirun_connector_human/handlers.py:\n    e: _node_of,_surface_links,_infer_kind,request_task,poll_task,resolve_task,claim_task,cancel_task,satisfy_precondition\n    _node_of(payload;default)\n    _surface_links(node;task_id)\n    _infer_kind(payload)\n    request_task(payload;store;memory)\n    poll_task(payload;store;memory)\n    resolve_task(payload;store;memory)\n    claim_task(payload;store;memory)\n    cancel_task(payload;store;memory)\n    satisfy_precondition(payload;store;memory)\n  urirun_connector_human/surface.py:\n    e: Handler,_qr_png,_print_qr,serve\n    Handler(BaseHTTPRequestHandler): _send(3),_json(2),log_message(0),do_GET(0),do_POST(0)\n    _qr_png(url)\n    _print_qr(url)\n    serve(port;host;node)\n  demo/_shim.py:\n    e: EventBus,_inventory,_robot,_dispatch,dispatch,start_auto_worker,await_resolution,_ensure_satisfied,_advance,rollback,run_flow\n    EventBus: __init__(1),drain(0),step(3),note(1)\n    _inventory(uri;payload)\n    _robot(uri;payload)\n    _dispatch(uri;payload)\n    dispatch(uri;payload)\n    start_auto_worker(store)\n    await_resolution(store;task_id;timeout)\n    _ensure_satisfied(provider;ppayload;bus;store)\n    _advance(result;uri;payload;bus;store)\n    rollback(ledger;bus;store)\n    run_flow(flow;bus;memory;store)\n  urirun_connector_human/store.py:\n    e: TaskStore,_now,_new_id\n    TaskStore: __init__(1),_conn(0),_init(0),create_task(0),get_task(1),list_open(1),claim(2),resolve(1),cancel(2),append_event(0),events_since(2),latest_seq(1),_row_to_task(0)\n    _now()\n    _new_id(prefix)\n  urirun_connector_human/_env.py:\n    e: _load_dotenv,get_port,get_host,get_node,get_lan_ip,get_lan_url\n    _load_dotenv()\n    get_port()\n    get_host()\n    get_node()\n    get_lan_ip()\n    get_lan_url(port)\n  demo/demo.py:\n    e: reset_state,start_surface,run_default,run_fail_last,run_serve,main\n    reset_state()\n    start_surface(port)\n    run_default()\n    run_fail_last()\n    run_serve(port)\n    main(argv)\n  urirun_connector_human/connector.py:\n    e: _bind,resolve_handler,local_dispatch,build_connector\n    _bind(fn)\n    resolve_handler(uri)\n    local_dispatch(uri;payload)\n    build_connector()\n  urirun_connector_human/episode.py:\n    e: TwinMemory,_sha,intent_signature,environment_fingerprint\n    TwinMemory: __init__(1),_load(0),_flush(0),remember_episode(3),known_good_episode(2),remember_proof(3),recall_proof(2),drift(2),forget(1)\n    _sha(text;prefix;length)\n    intent_signature(goal)\n    environment_fingerprint(profile)\n  urirun_connector_human/_envelope.py:\n    e: ok,fail,verification\n    ok()\n    fail(error_type;message;uri)\n    verification(contract;ok_;expected;actual)\n  urirun_connector_human/urirun_bridge.py:\n    e: request_task,poll_task,resolve_task,cancel_task,claim_task,satisfy_precondition,urirun_bindings\n    request_task()\n    poll_task()\n    resolve_task()\n    cancel_task()\n    claim_task()\n    satisfy_precondition()\n    urirun_bindings()\n  local.dev.txt:\n  requirements.txt:\n  pyproject.toml:\n  tree.sh:\n  project.sh:\n  urirun_connector_human/__init__.py:\n  urirun_connector_human/bindings.json:\n  flows/fulfillment_cell.flow.json:\n", "is_subdir": false}, {"name": "planfile-tickets.yaml", "rel_path": "planfile-tickets.yaml", "path": "planfile-tickets.yaml", "size": "14.8KB", "icon": "⚙️", "type": "yaml", "type_name": "YAML", "content": "source: code2llm\n# generated in 0.01s\nschema: code2llm.planfile_tickets.v1\nproject_root: /home/tom/github/if-uri/human-connector\ntickets:\n- signal: code2llm_smell_god_function\n  title: 'Address code smell: God Function: run_flow'\n  description: 'code2llm reports `God Function: run_flow` in `demo/_shim.py:214`.\n\n\n    Function ''run_flow'' is oversized: CC=12, fan-out=19, mutations=27.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: high\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - god-function\n  files:\n  - demo/_shim.py\n  dedupe_key: 'code2llm:smell:god_function:demo/_shim.py:214:God Function: run_flow'\n- signal: code2llm_smell_shotgun_surgery\n  title: 'Address code smell: Shotgun Surgery: task'\n  description: 'code2llm reports `Shotgun Surgery: task` in `urirun_connector_human/handlers.py:284`.\n\n\n    Mutation of variable ''task'' spans 6 functions in /home/tom/github/if-uri/human-connector/urirun_connector_human/handlers.py.\n    Changing this logic requires work in many places.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: high\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - shotgun-surgery\n  files:\n  - urirun_connector_human/handlers.py\n  dedupe_key: 'code2llm:smell:shotgun_surgery:urirun_connector_human/handlers.py:284:Shotgun\n    Surgery: task'\n- signal: code2llm_smell_shotgun_surgery\n  title: 'Address code smell: Shotgun Surgery: tid'\n  description: 'code2llm reports `Shotgun Surgery: tid` in `urirun_connector_human/handlers.py:284`.\n\n\n    Mutation of variable ''tid'' spans 6 functions in /home/tom/github/if-uri/human-connector/urirun_connector_human/handlers.py.\n    Changing this logic requires work in many places.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: high\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - shotgun-surgery\n  files:\n  - urirun_connector_human/handlers.py\n  dedupe_key: 'code2llm:smell:shotgun_surgery:urirun_connector_human/handlers.py:284:Shotgun\n    Surgery: tid'\n- signal: code2llm_cc\n  title: 'Reduce cyclomatic complexity: urirun_connector_human.handlers.poll_task\n    (CC=17)'\n  description: 'code2llm reports `urirun_connector_human.handlers.poll_task` at `urirun_connector_human/handlers.py:126`\n    with cyclomatic complexity 17 (limit 15).\n\n\n    Extract smaller functions, flatten conditionals, or split strategy branches. Re-run\n    code2llm after the change and keep tests green.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - complexity\n  - refactor\n  files:\n  - urirun_connector_human/handlers.py\n  dedupe_key: code2llm:cc:urirun_connector_human/handlers.py:urirun_connector_human.handlers.poll_task\n- signal: code2llm_cc\n  title: 'Reduce cyclomatic complexity: urirun_connector_human.handlers.resolve_task\n    (CC=22)'\n  description: 'code2llm reports `urirun_connector_human.handlers.resolve_task` at\n    `urirun_connector_human/handlers.py:196` with cyclomatic complexity 22 (limit\n    15).\n\n\n    Extract smaller functions, flatten conditionals, or split strategy branches. Re-run\n    code2llm after the change and keep tests green.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - complexity\n  - refactor\n  files:\n  - urirun_connector_human/handlers.py\n  dedupe_key: code2llm:cc:urirun_connector_human/handlers.py:urirun_connector_human.handlers.resolve_task\n- signal: code2llm_cc\n  title: 'Reduce cyclomatic complexity: urirun_connector_human.surface.Handler.do_GET\n    (CC=18)'\n  description: 'code2llm reports `urirun_connector_human.surface.Handler.do_GET` at\n    `urirun_connector_human/surface.py:387` with cyclomatic complexity 18 (limit 15).\n\n\n    Extract smaller functions, flatten conditionals, or split strategy branches. Re-run\n    code2llm after the change and keep tests green.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - complexity\n  - refactor\n  files:\n  - urirun_connector_human/surface.py\n  dedupe_key: code2llm:cc:urirun_connector_human/surface.py:urirun_connector_human.surface.Handler.do_GET\n- signal: code2llm_smell_data_clump\n  title: 'Address code smell: Data Clump: need_key, self, env_fp'\n  description: 'code2llm reports `Data Clump: need_key, self, env_fp` in `urirun_connector_human/episode.py:95`.\n\n\n    Arguments (need_key, self, env_fp) are used together in multiple functions: urirun_connector_human.episode.TwinMemory.recall_proof,\n    urirun_connector_human.episode.TwinMemory.drift.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - data-clump\n  files:\n  - urirun_connector_human/episode.py\n  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/episode.py:95:Data\n    Clump: need_key, self, env_fp'\n- signal: code2llm_smell_data_clump\n  title: 'Address code smell: Data Clump: need_key, self, env_fp'\n  description: 'code2llm reports `Data Clump: need_key, self, env_fp` in `urirun_connector_human/episode.py:99`.\n\n\n    Arguments (need_key, self, env_fp) are used together in multiple functions: urirun_connector_human.episode.TwinMemory.recall_proof,\n    urirun_connector_human.episode.TwinMemory.drift.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - data-clump\n  files:\n  - urirun_connector_human/episode.py\n  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/episode.py:99:Data\n    Clump: need_key, self, env_fp'\n- signal: code2llm_smell_data_clump\n  title: 'Address code smell: Data Clump: store, memory, payload'\n  description: 'code2llm reports `Data Clump: store, memory, payload` in `urirun_connector_human/handlers.py:64`.\n\n\n    Arguments (store, memory, payload) are used together in multiple functions: urirun_connector_human.handlers.request_task,\n    urirun_connector_human.handlers.poll_task, urirun_connector_human.handlers.resolve_task,\n    urirun_connector_human.handlers.claim_task, urirun_connector_human.handlers.cancel_task,\n    urirun_connector_human.handlers.satisfy_precondition.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - data-clump\n  files:\n  - urirun_connector_human/handlers.py\n  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/handlers.py:64:Data\n    Clump: store, memory, payload'\n- signal: code2llm_smell_data_clump\n  title: 'Address code smell: Data Clump: store, memory, payload'\n  description: 'code2llm reports `Data Clump: store, memory, payload` in `urirun_connector_human/handlers.py:126`.\n\n\n    Arguments (store, memory, payload) are used together in multiple functions: urirun_connector_human.handlers.request_task,\n    urirun_connector_human.handlers.poll_task, urirun_connector_human.handlers.resolve_task,\n    urirun_connector_human.handlers.claim_task, urirun_connector_human.handlers.cancel_task,\n    urirun_connector_human.handlers.satisfy_precondition.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - data-clump\n  files:\n  - urirun_connector_human/handlers.py\n  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/handlers.py:126:Data\n    Clump: store, memory, payload'\n- signal: code2llm_smell_data_clump\n  title: 'Address code smell: Data Clump: store, memory, payload'\n  description: 'code2llm reports `Data Clump: store, memory, payload` in `urirun_connector_human/handlers.py:196`.\n\n\n    Arguments (store, memory, payload) are used together in multiple functions: urirun_connector_human.handlers.request_task,\n    urirun_connector_human.handlers.poll_task, urirun_connector_human.handlers.resolve_task,\n    urirun_connector_human.handlers.claim_task, urirun_connector_human.handlers.cancel_task,\n    urirun_connector_human.handlers.satisfy_precondition.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - data-clump\n  files:\n  - urirun_connector_human/handlers.py\n  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/handlers.py:196:Data\n    Clump: store, memory, payload'\n- signal: code2llm_smell_data_clump\n  title: 'Address code smell: Data Clump: store, memory, payload'\n  description: 'code2llm reports `Data Clump: store, memory, payload` in `urirun_connector_human/handlers.py:253`.\n\n\n    Arguments (store, memory, payload) are used together in multiple functions: urirun_connector_human.handlers.request_task,\n    urirun_connector_human.handlers.poll_task, urirun_connector_human.handlers.resolve_task,\n    urirun_connector_human.handlers.claim_task, urirun_connector_human.handlers.cancel_task,\n    urirun_connector_human.handlers.satisfy_precondition.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - data-clump\n  files:\n  - urirun_connector_human/handlers.py\n  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/handlers.py:253:Data\n    Clump: store, memory, payload'\n- signal: code2llm_smell_data_clump\n  title: 'Address code smell: Data Clump: store, memory, payload'\n  description: 'code2llm reports `Data Clump: store, memory, payload` in `urirun_connector_human/handlers.py:271`.\n\n\n    Arguments (store, memory, payload) are used together in multiple functions: urirun_connector_human.handlers.request_task,\n    urirun_connector_human.handlers.poll_task, urirun_connector_human.handlers.resolve_task,\n    urirun_connector_human.handlers.claim_task, urirun_connector_human.handlers.cancel_task,\n    urirun_connector_human.handlers.satisfy_precondition.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - data-clump\n  files:\n  - urirun_connector_human/handlers.py\n  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/handlers.py:271:Data\n    Clump: store, memory, payload'\n- signal: code2llm_smell_data_clump\n  title: 'Address code smell: Data Clump: store, memory, payload'\n  description: 'code2llm reports `Data Clump: store, memory, payload` in `urirun_connector_human/handlers.py:284`.\n\n\n    Arguments (store, memory, payload) are used together in multiple functions: urirun_connector_human.handlers.request_task,\n    urirun_connector_human.handlers.poll_task, urirun_connector_human.handlers.resolve_task,\n    urirun_connector_human.handlers.claim_task, urirun_connector_human.handlers.cancel_task,\n    urirun_connector_human.handlers.satisfy_precondition.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - data-clump\n  files:\n  - urirun_connector_human/handlers.py\n  dedupe_key: 'code2llm:smell:data_clump:urirun_connector_human/handlers.py:284:Data\n    Clump: store, memory, payload'\n- signal: code2llm_smell_god_function\n  title: 'Address code smell: God Function: _advance'\n  description: 'code2llm reports `God Function: _advance` in `demo/_shim.py:167`.\n\n\n    Function ''_advance'' is oversized: CC=10, fan-out=10, mutations=9.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - god-function\n  files:\n  - demo/_shim.py\n  dedupe_key: 'code2llm:smell:god_function:demo/_shim.py:167:God Function: _advance'\n- signal: code2llm_smell_god_function\n  title: 'Address code smell: God Function: _load_dotenv'\n  description: 'code2llm reports `God Function: _load_dotenv` in `urirun_connector_human/_env.py:13`.\n\n\n    Function ''_load_dotenv'' is oversized: CC=9, fan-out=12, mutations=11.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - god-function\n  files:\n  - urirun_connector_human/_env.py\n  dedupe_key: 'code2llm:smell:god_function:urirun_connector_human/_env.py:13:God Function:\n    _load_dotenv'\n- signal: code2llm_smell_god_function\n  title: 'Address code smell: God Function: do_POST'\n  description: 'code2llm reports `God Function: do_POST` in `urirun_connector_human/surface.py:457`.\n\n\n    Function ''do_POST'' is oversized: CC=12, fan-out=16, mutations=0.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - god-function\n  files:\n  - urirun_connector_human/surface.py\n  dedupe_key: 'code2llm:smell:god_function:urirun_connector_human/surface.py:457:God\n    Function: do_POST'\n- signal: code2llm_smell_god_function\n  title: 'Address code smell: God Function: request_task'\n  description: 'code2llm reports `God Function: request_task` in `urirun_connector_human/handlers.py:64`.\n\n\n    Function ''request_task'' is oversized: CC=5, fan-out=9, mutations=9.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - god-function\n  files:\n  - urirun_connector_human/handlers.py\n  dedupe_key: 'code2llm:smell:god_function:urirun_connector_human/handlers.py:64:God\n    Function: request_task'\n- signal: code2llm_smell_god_function\n  title: 'Address code smell: God Function: rollback'\n  description: 'code2llm reports `God Function: rollback` in `demo/_shim.py:202`.\n\n\n    Function ''rollback'' is oversized: CC=4, fan-out=8, mutations=7.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - god-function\n  files:\n  - demo/_shim.py\n  dedupe_key: 'code2llm:smell:god_function:demo/_shim.py:202:God Function: rollback'\n- signal: code2llm_smell_god_function\n  title: 'Address code smell: God Function: satisfy_precondition'\n  description: 'code2llm reports `God Function: satisfy_precondition` in `urirun_connector_human/handlers.py:284`.\n\n\n    Function ''satisfy_precondition'' is oversized: CC=14, fan-out=13, mutations=12.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - god-function\n  files:\n  - urirun_connector_human/handlers.py\n  dedupe_key: 'code2llm:smell:god_function:urirun_connector_human/handlers.py:284:God\n    Function: satisfy_precondition'\n- signal: code2llm_smell_god_function\n  title: 'Address code smell: God Function: start_auto_worker'\n  description: 'code2llm reports `God Function: start_auto_worker` in `demo/_shim.py:121`.\n\n\n    Function ''start_auto_worker'' is oversized: CC=2, fan-out=11, mutations=2.\n\n\n    Make the smallest refactor that removes the smell and run local tests.'\n  priority: normal\n  labels:\n  - llm-ready\n  - code2llm\n  - code-smell\n  - god-function\n  files:\n  - demo/_shim.py\n  dedupe_key: 'code2llm:smell:god_function:demo/_shim.py:121:God Function: start_auto_worker'\napplied: []\nskipped: []\n", "is_subdir": false}, {"name": "project.toon.yaml", "rel_path": "project.toon.yaml", "path": "project.toon.yaml", "size": "2.4KB", "icon": "⚙️", "type": "yaml", "type_name": "YAML", "content": "# human-connector | 84 func | 10f | 2301L | python | 2026-07-14\n# generated in 0.00s\n\nHEALTH:\n  CC̄=3.6  critical=8 (limit:10)  dup=0  cycles=0\n\nALERTS[11]:\n  !!! high_fan_out     Handler.do_GET = 23 (limit:10)\n  !!  cc_exceeded      resolve_task = 22 (limit:15)\n  !!  high_fan_out     run_flow = 19 (limit:10)\n  !!  high_fan_out     Handler.do_POST = 16 (limit:10)\n  !   cc_exceeded      Handler.do_GET = 18 (limit:15)\n  !   cc_exceeded      poll_task = 17 (limit:15)\n  !   high_fan_out     satisfy_precondition = 13 (limit:10)\n  !   high_fan_out     _load_dotenv = 12 (limit:10)\n  !   high_fan_out     start_auto_worker = 11 (limit:10)\n  !   high_fan_out     _advance = 10 (limit:10)\n\nMODULES[18] (top by size):\n  M[urirun_connector_human/surface.py] 517L C:1 F:8 CC↑18 D:0 (python)\n  M[urirun_connector_human/handlers.py] 366L C:0 F:9 CC↑22 D:0 (python)\n  M[urirun_connector_human/store.py] 267L C:1 F:15 CC↑10 D:0 (python)\n  M[demo/_shim.py] 260L C:1 F:14 CC↑12 D:0 (python)\n  M[urirun_connector_human/urirun_bridge.py] 220L C:0 F:7 CC↑1 D:0 (python)\n  M[demo/demo.py] 120L C:0 F:6 CC↑4 D:0 (python)\n  M[urirun_connector_human/episode.py] 120L C:1 F:12 CC↑4 D:2 (python)\n  M[urirun_connector_human/connector.py] 90L C:0 F:4 CC↑4 D:0 (python)\n  M[flows/fulfillment_cell.flow.json] 74L C:0 F:0 CC↑0 D:0 (json)\n  M[project.sh] 66L C:0 F:0 CC↑0 D:0 (shell)\n  M[urirun_connector_human/_env.py] 63L C:0 F:6 CC↑9 D:2 (python)\n  M[urirun_connector_human/bindings.json] 51L C:0 F:0 CC↑0 D:0 (json)\n  M[urirun_connector_human/_envelope.py] 36L C:0 F:3 CC↑2 D:1 (python)\n  M[urirun_connector_human/__init__.py] 24L C:0 F:0 CC↑0 D:0 (python)\n  M[pyproject.toml] 13L C:0 F:0 CC↑0 D:0 (toml)\n  LANGS: python:11/json:2/txt:2/shell:2/toml:1\n\nHOTSPOTS[8]:\n  ★ Handler.do_GET fan=23  // Orchestrates 23 calls\n  ★ run_flow fan=19  // Orchestrates 19 calls\n  ★ Handler.do_POST fan=16  // Orchestrates 16 calls\n  ★ satisfy_precondition fan=13  // Acquire a per-environment human grant.\n\nHonest reuse rule:\n  - env fingerprint m\n  ★ _load_dotenv fan=12  // Orchestrates 12 calls\n\nREFACTOR[7]:\n  [1] H/H Split god module urirun_connector_human/surface.py (517L, 1 classes)\n  [2] M/L Split Handler.do_GET (CC=18)\n  [3] M/L Split poll_task (CC=17)\n  [4] M/L Split resolve_task (CC=22)\n  [5] M/M Reduce Handler.do_GET fan-out (currently 23)\n\nEVOLUTION:\n  2026-07-14 CC̄=3.6 crit=8 2301L // Automated analysis\n", "is_subdir": false}];
+        let currentFile = null;
+
+        function renderFileList(filter = '') {
+            const list = document.getElementById('fileList');
+            const filtered = files.filter(f =>
+                f.name.toLowerCase().includes(filter.toLowerCase()) ||
+                f.path.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            if (filtered.length === 0) {
+                list.innerHTML = '<div class="empty-state">No files found</div>';
+                return;
+            }
+
+            // Group by type
+            const groups = {};
+            for (const file of filtered) {
+                const type = file.type_name;
+                if (!groups[type]) groups[type] = [];
+                groups[type].push(file);
+            }
+
+            let html = '';
+            for (const [typeName, groupFiles] of Object.entries(groups)) {
+                html += `
+                    <div class="file-group">
+                        <div class="file-group-title">${typeName} Files (${groupFiles.length})</div>
+                        ${groupFiles.map(f => `
+                            <div class="file-item ${currentFile?.name === f.name ? 'active' : ''}"
+                                 onclick="selectFile('${f.name}')">
+                                <span class="file-icon">${f.icon}</span>
+                                <div class="file-info">
+                                    <div class="file-name">${f.name}</div>
+                                    <div class="file-meta">${f.path}</div>
+                                </div>
+                                <span class="file-size">${f.size}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            list.innerHTML = html;
+        }
+
+        function selectFile(name) {
+            const file = files.find(f => f.name === name);
+            if (!file) return;
+
+            currentFile = file;
+
+            document.getElementById('contentIcon').textContent = file.icon;
+            document.getElementById('contentTitle').textContent = file.name;
+
+            // Actions
+            const actions = document.getElementById('contentActions');
+            actions.innerHTML = `
+                <a href="${file.rel_path}" download class="btn">⬇ Download</a>
+                <a href="${file.rel_path}" target="_blank" class="btn btn-primary">↗ Open Raw</a>
+            `;
+
+            // Content
+            const body = document.getElementById('contentBody');
+            if (file.type === 'markdown') {
+                // Render markdown as HTML using marked.js
+                body.innerHTML = `<div class="markdown-content">${marked.parse(file.content)}</div>`;
+            } else if (file.type === 'html') {
+                // For HTML files, show in iframe for safety
+                body.innerHTML = `<iframe src="${file.rel_path}" style="width:100%;height:100%;border:none;border-radius:0.5rem;"></iframe>`;  # noqa: E501
+            } else if (file.type === 'image') {
+                // For images, display the actual image
+                body.innerHTML = `<div class="image-preview"><img src="${file.rel_path}" alt="${file.name}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:0.5rem;"></div>`;  # noqa: E501
+            } else if (file.type === 'mermaid') {
+                // Render mermaid diagram
+                const diagramId = 'mermaid-diagram-' + Date.now();
+                body.innerHTML = `<div class="mermaid-content"><pre class="mermaid" id="${diagramId}">${file.content}</pre></div>`;  # noqa: E501
+                // Initialize mermaid on the new element
+                setTimeout(() => {
+                    mermaid.init(undefined, document.getElementById(diagramId));
+                }, 0);
+            } else if (file.type === 'json') {
+                try {
+                    const json = JSON.parse(file.content.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));  # noqa: E501
+                    const formatted = JSON.stringify(json, null, 2);
+                    body.innerHTML = `<pre><code class="language-json">${formatted.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>`;  # noqa: E501
+                    hljs.highlightElement(body.querySelector('code'));
+                } catch {
+                    body.innerHTML = `<pre>${file.content}</pre>`;
+                }
+            } else if (file.type === 'yaml') {
+                // YAML with syntax highlighting
+                body.innerHTML = `<pre><code class="language-yaml">${file.content.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>`;  # noqa: E501
+                hljs.highlightElement(body.querySelector('code'));
+            } else if (file.type === 'toon') {
+                // TOON with simple highlighting (use ini as closest match for key: value format)
+                body.innerHTML = `<pre><code class="language-ini">${file.content.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>`;  # noqa: E501
+                hljs.highlightElement(body.querySelector('code'));
+            } else if (file.type === 'code') {
+                // Code files with auto-highlighting
+                body.innerHTML = `<pre><code>${file.content.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>`;  # noqa: E501
+                hljs.highlightElement(body.querySelector('code'));
+            } else {
+                body.innerHTML = `<pre>${file.content}</pre>`;
+            }
+
+            renderFileList(document.getElementById('search').value);
+        }
+
+        function filterFiles(query) {
+            renderFileList(query);
+        }
+
+        function renderStats() {
+            const stats = {};
+            for (const f of files) {
+                stats[f.type_name] = (stats[f.type_name] || 0) + 1;
+            }
+
+            const grid = document.getElementById('statsGrid');
+            grid.innerHTML = Object.entries(stats)
+                .sort((a, b) => b[1] - a[1])
+                .map(([type, count]) => `
+                    <div class="stat-card">
+                        <div class="stat-value">${count}</div>
+                        <div class="stat-label">${type}</div>
+                    </div>
+                `).join('');
+        }
+
+        // Initialize
+        renderStats();
+        renderFileList();
+
+        // Select first file if available
+        if (files.length > 0) {
+            selectFile(files[0].name);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+// LESS format — define @variables here as needed
+
+app {
+  name: urirun-connector-human;
+  version: 0.1.0;
+}
+
+env_vars {
+  keys: URIRUN_HUMAN_PORT, URIRUN_HUMAN_HOST, URIRUN_HUMAN_NODE, URIRUN_HUMAN_LAN_IP;
+}
+
+deploy {
+  target: pip;
+}
+
+environment[name="local"] {
+  runtime: python;
+  env_file: .env;
+  python_version: >=3.11;
+  vars: URIRUN_HUMAN_HOST, URIRUN_HUMAN_LAN_IP, URIRUN_HUMAN_NODE, URIRUN_HUMAN_PORT;
+}

@@ -1,0 +1,151 @@
+# code2llm call graph | /home/tom/github/if-uri/human-connector
+# generated in 0.02s
+# nodes: 42 | edges: 51 | modules: 9
+# CC̄=3.6
+
+HUBS[20]:
+  demo._shim.run_flow
+    CC=12  in:0  out:30  total:30
+  urirun_connector_human.handlers.satisfy_precondition
+    CC=14  in:0  out:24  total:24
+  urirun_connector_human.handlers.poll_task
+    CC=17  in:0  out:23  total:23
+  urirun_connector_human.handlers.resolve_task
+    CC=22  in:0  out:23  total:23
+  demo._shim._advance
+    CC=10  in:2  out:18  total:20
+  urirun_connector_human._envelope.fail
+    CC=2  in:18  out:1  total:19
+  urirun_connector_human.handlers.request_task
+    CC=5  in:0  out:17  total:17
+  demo.demo.run_default
+    CC=1  in:1  out:15  total:16
+  urirun_connector_human.surface.serve
+    CC=5  in:0  out:14  total:14
+  demo.demo.run_fail_last
+    CC=1  in:1  out:12  total:13
+  urirun_connector_human.store.TaskStore.create_task
+    CC=6  in:0  out:12  total:12
+  demo._shim.dispatch
+    CC=5  in:6  out:5  total:11
+  demo.demo.run_serve
+    CC=1  in:1  out:10  total:11
+  demo._shim._ensure_satisfied
+    CC=6  in:1  out:10  total:11
+  urirun_connector_human._envelope.ok
+    CC=1  in:9  out:1  total:10
+  demo._shim.rollback
+    CC=4  in:1  out:9  total:10
+  demo.demo.main
+    CC=4  in:0  out:9  total:9
+  urirun_connector_human.handlers.claim_task
+    CC=5  in:0  out:9  total:9
+  urirun_connector_human.handlers.cancel_task
+    CC=4  in:0  out:7  total:7
+  demo.demo.reset_state
+    CC=3  in:3  out:3  total:6
+
+MODULES:
+  demo._shim  [9 funcs]
+    _advance  CC=10  out:18
+    _dispatch  CC=2  out:1
+    _ensure_satisfied  CC=6  out:10
+    _inventory  CC=1  out:1
+    _robot  CC=1  out:2
+    await_resolution  CC=4  out:4
+    dispatch  CC=5  out:5
+    rollback  CC=4  out:9
+    run_flow  CC=12  out:30
+  demo.demo  [6 funcs]
+    main  CC=4  out:9
+    reset_state  CC=3  out:3
+    run_default  CC=1  out:15
+    run_fail_last  CC=1  out:12
+    run_serve  CC=1  out:10
+    start_surface  CC=1  out:3
+  urirun_connector_human._env  [3 funcs]
+    get_lan_ip  CC=4  out:5
+    get_lan_url  CC=2  out:2
+    get_port  CC=1  out:2
+  urirun_connector_human._envelope  [2 funcs]
+    fail  CC=2  out:1
+    ok  CC=1  out:1
+  urirun_connector_human.connector  [2 funcs]
+    local_dispatch  CC=3  out:2
+    resolve_handler  CC=3  out:2
+  urirun_connector_human.episode  [3 funcs]
+    _sha  CC=1  out:3
+    environment_fingerprint  CC=2  out:3
+    intent_signature  CC=2  out:4
+  urirun_connector_human.handlers  [8 funcs]
+    _infer_kind  CC=4  out:3
+    _node_of  CC=3  out:2
+    cancel_task  CC=4  out:7
+    claim_task  CC=5  out:9
+    poll_task  CC=17  out:23
+    request_task  CC=5  out:17
+    resolve_task  CC=22  out:23
+    satisfy_precondition  CC=14  out:24
+  urirun_connector_human.store  [7 funcs]
+    append_event  CC=1  out:4
+    cancel  CC=3  out:5
+    claim  CC=3  out:5
+    create_task  CC=6  out:12
+    resolve  CC=5  out:6
+    _new_id  CC=1  out:1
+    _now  CC=1  out:1
+  urirun_connector_human.surface  [2 funcs]
+    _print_qr  CC=2  out:4
+    serve  CC=5  out:14
+
+EDGES:
+  demo._shim.dispatch → demo._shim._inventory
+  demo._shim.dispatch → demo._shim._robot
+  demo._shim.dispatch → demo._shim._dispatch
+  demo._shim._ensure_satisfied → demo._shim.dispatch
+  demo._shim._ensure_satisfied → demo._shim.await_resolution
+  demo._shim._advance → demo._shim._ensure_satisfied
+  demo._shim._advance → demo._shim.await_resolution
+  demo._shim._advance → demo._shim.dispatch
+  demo._shim.rollback → demo._shim.dispatch
+  demo._shim.rollback → demo._shim._advance
+  demo._shim.run_flow → urirun_connector_human.episode.intent_signature
+  demo._shim.run_flow → urirun_connector_human.episode.environment_fingerprint
+  demo._shim.run_flow → demo._shim.dispatch
+  demo._shim.run_flow → demo._shim._advance
+  demo.demo.run_default → demo.demo.reset_state
+  demo.demo.run_fail_last → demo.demo.reset_state
+  demo.demo.run_serve → demo.demo.reset_state
+  demo.demo.run_serve → demo.demo.start_surface
+  demo.demo.main → demo.demo.run_serve
+  demo.demo.main → demo.demo.run_fail_last
+  demo.demo.main → demo.demo.run_default
+  demo.demo.main → urirun_connector_human._env.get_port
+  urirun_connector_human.store.TaskStore.create_task → urirun_connector_human.store._new_id
+  urirun_connector_human.store.TaskStore.create_task → urirun_connector_human.store._now
+  urirun_connector_human.store.TaskStore.claim → urirun_connector_human.store._now
+  urirun_connector_human.store.TaskStore.resolve → urirun_connector_human.store._now
+  urirun_connector_human.store.TaskStore.cancel → urirun_connector_human.store._now
+  urirun_connector_human.store.TaskStore.append_event → urirun_connector_human.store._now
+  urirun_connector_human.surface.serve → urirun_connector_human._env.get_lan_url
+  urirun_connector_human.surface.serve → urirun_connector_human.surface._print_qr
+  urirun_connector_human.surface.serve → urirun_connector_human._env.get_port
+  urirun_connector_human.handlers.request_task → urirun_connector_human.handlers._node_of
+  urirun_connector_human.handlers.request_task → urirun_connector_human.handlers._infer_kind
+  urirun_connector_human.handlers.request_task → urirun_connector_human._envelope.ok
+  urirun_connector_human.handlers.request_task → urirun_connector_human._envelope.fail
+  urirun_connector_human.handlers.poll_task → urirun_connector_human._envelope.fail
+  urirun_connector_human.handlers.poll_task → urirun_connector_human._envelope.ok
+  urirun_connector_human.handlers.resolve_task → urirun_connector_human._envelope.ok
+  urirun_connector_human.handlers.claim_task → urirun_connector_human._envelope.ok
+  urirun_connector_human.handlers.claim_task → urirun_connector_human._envelope.fail
+  urirun_connector_human.handlers.cancel_task → urirun_connector_human._envelope.ok
+  urirun_connector_human.handlers.cancel_task → urirun_connector_human._envelope.fail
+  urirun_connector_human.handlers.satisfy_precondition → urirun_connector_human.handlers._node_of
+  urirun_connector_human.handlers.satisfy_precondition → urirun_connector_human.episode.environment_fingerprint
+  urirun_connector_human.handlers.satisfy_precondition → urirun_connector_human._envelope.ok
+  urirun_connector_human.handlers.satisfy_precondition → urirun_connector_human._envelope.fail
+  urirun_connector_human.connector.local_dispatch → urirun_connector_human.connector.resolve_handler
+  urirun_connector_human._env.get_lan_url → urirun_connector_human._env.get_port
+  urirun_connector_human._env.get_lan_url → urirun_connector_human._env.get_lan_ip
+  urirun_connector_human.episode.intent_signature → urirun_connector_human.episode._sha
