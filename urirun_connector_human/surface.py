@@ -369,7 +369,7 @@ def _print_qr(url: str) -> None:
         pass
 
 
-class Handler(BaseHTTPRequestHandler):
+class HumanSurfaceHandler(BaseHTTPRequestHandler):
     def _send(self, code: int, body: bytes, ctype: str) -> None:
         self.send_response(code)
         self.send_header("Content-Type", ctype)
@@ -490,7 +490,7 @@ def serve(port: int | None = None, host: str | None = None, node: str | None = N
     host = host if host is not None else get_host()
     node = node if node is not None else get_node()
 
-    httpd = ThreadingHTTPServer((host, port), Handler)
+    httpd = ThreadingHTTPServer((host, port), HumanSurfaceHandler)
     lan_url = get_lan_url(port)
     worker_url = f"{lan_url}/?node={node}"
 

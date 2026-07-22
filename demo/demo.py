@@ -42,7 +42,7 @@ def reset_state() -> None:
 
 
 def start_surface(port: int = 8788) -> ThreadingHTTPServer:
-    httpd = ThreadingHTTPServer(("0.0.0.0", port), surface.Handler)
+    httpd = ThreadingHTTPServer(("0.0.0.0", port), surface.HumanSurfaceHandler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd
 
