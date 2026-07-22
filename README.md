@@ -71,7 +71,7 @@ jest **RECALLED** (człowiek nie pytany), a `safety-clear` i `inspect-seal` są 
 ## Co jest w pakiecie
 
 ```
-human-connector/
+urirun-connector-human/
 ├── urirun_connector_human/          # pakiet konektora (czysta biblioteka standardowa)
 │   ├── connector.py                 # ROUTES (źródło prawdy), local_dispatch, build_connector()
 │   ├── handlers.py                  # czyste handlery fn(payload, store, memory) -> koperta
@@ -108,7 +108,7 @@ serwis pracownika (jak `phone scanner` w hoście), a nie część rdzenia.
 ### Uruchomienie
 
 ```bash
-cd human-connector
+cd /home/tom/github/urirun-connectors/urirun-connector-human
 
 # 1) Historia recall: dwa biegi na tym samym twinie.
 #    Bieg #1 — człowiek autoryzuje; biec #2 — grant per-env jest RECALLED, praca fizyczna pytana od nowa.
