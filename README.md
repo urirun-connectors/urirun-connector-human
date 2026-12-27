@@ -176,3 +176,8 @@ ze statusami `done | blocked | retryable | failed`. Pole `next.kind`
 (`await` / `acquire`) jest czytane przez thin-driver (`flow_thin._next_kind`); `inverse`
 zasila odwracalność (`_extract_inverse` / `_resolve_inverse_uri`). Dzięki temu krok
 `human://` jest dla silnika nieodróżnialny od dowolnego innego kroku.
+
+## Dokumentacja i standardy
+
+- [Indeks dokumentacji](docs/README.md)
+- [Katalog błędów](errors/README.md)
